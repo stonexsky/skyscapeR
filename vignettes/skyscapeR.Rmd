@@ -216,7 +216,7 @@ At local sunrise (05:25 UT), the Sun still has declination −0.172°. It reache
 
 ## The heliacal rising of the Pleiades
 
-[Ventura, Foderà Serio and Hoskin (1993), *Possible Tally Stones at Mnajdra, Malta*](https://www.um.edu.mt/library/oar/handle/123456789/12032), proposed the rising Pleiades as a candidate for this temple. Select the cluster, catalogue entry `M 45`, from the shortlist. First model its seasons of visibility, then extract the Julian date of heliacal rising.
+[Ventura, Foderà Serio and Hoskin (1993), *Possible Tally Stones at Mnajdra, Malta*](https://doi.org/10.1177/002182869302400302), proposed the rising Pleiades as a candidate for this temple. Select the cluster, catalogue entry `M 45`, from the shortlist. First model its seasons of visibility, then extract the Julian date of heliacal rising.
 
 ```{r phase-circle, eval=astronomy_examples, fig.height=7}
 phases <- star.phases("M 45", year, hor)
@@ -587,6 +587,6 @@ Silva, F. and Lomsdalen, T. (2025). ‘No easy way from the earth to the stars�
 
 Silva, F. and Pimenta, F. (2012). The crossover of the Sun and the Moon. *Journal for the History of Astronomy*, 43(2), 191–208. [DOI](https://doi.org/10.1177/002182861204300204)
 
-Ventura, F., Foderà Serio, G. and Hoskin, M. (1993). Possible tally stones at Mnajdra, Malta. *Journal for the History of Astronomy*, 24(3), 171–183. [University of Malta](https://www.um.edu.mt/library/oar/handle/123456789/12032)
+Ventura, F., Foderà Serio, G. and Hoskin, M. (1993). Possible tally stones at Mnajdra, Malta. *Journal for the History of Astronomy*, 24(3), 171–183. [DOI](https://doi.org/10.1177/002182869302400302)
 
 Stellarium Development Team. *Stellarium User Guide*. [Guide](https://stellarium.org/guide/)

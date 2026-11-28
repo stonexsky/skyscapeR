@@ -34,9 +34,59 @@ The validation register's 156 study/function associations have help links.
 
 ## R CMD check results
 
-[Replace with the release version, R versions and platforms, and counts of
-ERRORs, WARNINGs and NOTEs from checks on the final source tarball. Include
-the R-devel --as-cran result and explain each remaining NOTE.]
+### macOS (28 November 2026)
+
+R CMD check --as-cran skyscapeR_2.0.0.tar.gz:
+
+- R 4.6.2 (2026-10-29).
+- Platform: aarch64-apple-darwin23 (Apple Silicon).
+- Running under macOS Golden Gate 27.0.1.
+- Result: 0 ERRORs, 0 WARNINGs, 1 NOTE.
+
+All examples, all ten test scripts, vignette checks and rebuilding, and
+PDF and HTML manual checks passed.
+
+The single NOTE is from CRAN incoming feasibility. It identifies this as a
+new submission of an archived package and lists swephRdata as a suggested
+package outside mainstream repositories. The archive history and Internet
+access changes are explained above. swephRdata is available from
+https://rstub.r-universe.dev via Additional_repositories; the incoming check
+confirmed its availability. It supplies optional ephemeris data and is not
+a required installation dependency.
+
+### Windows R-release (28 November 2026)
+
+win-builder checked skyscapeR_2.0.0.tar.gz:
+
+- R 4.6.2 (2026-10-29 ucrt).
+- Platform: x86_64-w64-mingw32.
+- Running under Windows Server 2022 x64 (build 20348).
+- Result: 0 ERRORs, 0 WARNINGs, 1 NOTE.
+
+Examples, all ten test scripts, vignette checks and rebuilding, and PDF and
+HTML manual checks passed. swephRdata was not installed on the checking
+machine (reported as INFO), although its availability in the additional
+repository was confirmed. Checks requiring that optional data therefore
+cannot be assumed to have exercised the same paths as the macOS checks.
+
+The single incoming-feasibility NOTE includes the archive status and
+swephRdata repository described above. It also flags these correctly spelt
+words in DESCRIPTION: Lomsdalen (an author's surname) and Skyscape (the
+subject of the package).
+
+The NOTE additionally reports that the University of Malta reference URL
+https://www.um.edu.mt/library/oar/handle/123456789/12032 in the vignette
+exceeded the checker's limit of ten redirects.
+Both vignette links have now been replaced with the article DOI,
+https://doi.org/10.1177/002182869302400302. Confirmation from a check of the
+rebuilt tarball is pending.
+
+### Outstanding release checks
+
+Windows R-devel results are pending. The macOS and Windows R-release
+results above precede the documentation-index patch adding access to the
+online technical manual. Rebuild and check the final source tarball after
+applying that patch and the DOI link correction.
 
 ## Reverse dependencies
 
