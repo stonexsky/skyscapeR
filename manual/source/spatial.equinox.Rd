@@ -98,6 +98,14 @@ It does not identify ephemeris files, catalogue revisions or a development
 commit. Retain those and the analysis script separately for exact reproduction.
 }
 
+\section{Scientific checks}{
+
+\itemize{
+\item A partial photographic horizon returned missing altitudes outside its sector. Full-sky event searches rejected it and accepted the complete profile. \href{https://stonexsky.github.io/skyscapeR/manual/h07-panorama-coverage.html}{H07 study}.
+\item All 121 checks of solar dates, seasonal instants and limiting declinations passed against their respective references. \href{https://stonexsky.github.io/skyscapeR/manual/a05-solar-limits.html}{A05 study}.
+}
+}
+
 \examples{
 \dontrun{
 hor <- createHWT(34.174051531543405, 110.81299818694872, name='Xipo, Lingbao')
@@ -110,11 +118,4 @@ Ruggles, C. L. N. (1997). Whose Equinox? Journal for the History of Astronomy 28
 \seealso{
 \code{\link{jS}}, \code{\link{dS}}, \code{\link{eq}},
 \code{\link{zenith}}, \code{\link{antizenith}}, \code{\link{findTargets}}
-}
-
-\section{Scientific checks}{
-\itemize{
-\item A partial photographic horizon returned missing altitudes outside its sector. Full-sky event searches rejected it and accepted the complete profile. \href{https://stonexsky.github.io/skyscapeR/manual/h07-panorama-coverage.html}{H07 study}.
-\item All 121 checks of solar dates, seasonal instants and limiting declinations passed against their respective references. \href{https://stonexsky.github.io/skyscapeR/manual/a05-solar-limits.html}{A05 study}.
-}
 }

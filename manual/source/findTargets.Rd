@@ -104,6 +104,14 @@ It does not identify ephemeris files, catalogue revisions or a development
 commit. Retain those and the analysis script separately for exact reproduction.
 }
 
+\section{Scientific checks}{
+
+\itemize{
+\item The Sirius target screen recovered two disjoint intervals in the test band and a single contact at the annual maximum in 36 CE. \href{https://stonexsky.github.io/skyscapeR/manual/a08-target-ranges.html}{A08 study}.
+\item The field-to-sky replay recovered the Gacrux position between the Skorba West entrance edges, 2.41 degrees above the measured skyline at the illustrated instant. \href{https://stonexsky.github.io/skyscapeR/manual/w02-field-to-sky.html}{W02 study}.
+}
+}
+
 \examples{
 if (requireNamespace("swephRdata", quietly = TRUE)) {
   \dontrun{
@@ -123,11 +131,4 @@ Silva, F. and Lomsdalen, T. (2025). 'No easy way from the earth to the stars': a
 }
 \seealso{
 \code{\link{star.phases}}, \code{\link{riseset}}, \code{\link{sketchSky}}, \code{\link{spatial.equinox}}, \code{\link{solar.date}}, \code{\link{EFM}}, \code{\link{planet.extremes}}
-}
-
-\section{Scientific checks}{
-\itemize{
-\item The Sirius target screen recovered two disjoint intervals in the test band and a single contact at the annual maximum in 36 CE. \href{https://stonexsky.github.io/skyscapeR/manual/a08-target-ranges.html}{A08 study}.
-\item The field-to-sky replay recovered the Gacrux position between the Skorba West entrance edges, 2.41 degrees above the measured skyline at the illustrated instant. \href{https://stonexsky.github.io/skyscapeR/manual/w02-field-to-sky.html}{W02 study}.
-}
 }

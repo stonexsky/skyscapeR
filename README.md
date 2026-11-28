@@ -10,7 +10,7 @@ skyscapeR is an R package for studying the orientations of archaeological struct
 
 The [worked vignette](https://stonexsky.github.io/skyscapeR/) follows a field survey from raw readings to interpretation. The [technical manual](https://stonexsky.github.io/skyscapeR/manual/) documents the methods and validation studies.
 
-Version 2.0 is available for testing on GitHub. If you have existing results, start with the [migration guide](#migrating-from-skyscaper-12-to-20). [Report a reproducible issue](https://github.com/stonexsky/skyscapeR/issues).
+Version 2.0.0 is being prepared for CRAN submission and is available for testing on GitHub. If you have existing results, start with the [migration guide](#migrating-from-skyscaper-12-to-20). [Report a reproducible issue](https://github.com/stonexsky/skyscapeR/issues).
 
 ## Install the development version
 

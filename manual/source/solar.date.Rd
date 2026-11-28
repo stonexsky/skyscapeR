@@ -53,6 +53,14 @@ It does not identify ephemeris files, catalogue revisions or a development
 commit. Retain those and the analysis script separately for exact reproduction.
 }
 
+\section{Scientific checks}{
+
+\itemize{
+\item All 121 checks of solar dates, seasonal instants and limiting declinations passed against their respective references. \href{https://stonexsky.github.io/skyscapeR/manual/a05-solar-limits.html}{A05 study}.
+\item The Sirius target screen recovered two disjoint intervals in the test band and a single contact at the annual maximum in 36 CE. \href{https://stonexsky.github.io/skyscapeR/manual/a08-target-ranges.html}{A08 study}.
+}
+}
+
 \examples{
 if (requireNamespace("swephRdata", quietly = TRUE)) {
   solar.date(-23, 2018)
@@ -63,11 +71,4 @@ if (requireNamespace("swephRdata", quietly = TRUE)) {
 }
 \seealso{
 \code{\link{spatial.equinox}}, \code{\link{zenith}}, \code{\link{antizenith}}, \code{\link{findTargets}}, \code{\link{EFM}}, \code{\link{planet.extremes}}
-}
-
-\section{Scientific checks}{
-\itemize{
-\item All 121 checks of solar dates, seasonal instants and limiting declinations passed against their respective references. \href{https://stonexsky.github.io/skyscapeR/manual/a05-solar-limits.html}{A05 study}.
-\item The Sirius target screen recovered two disjoint intervals in the test band and a single contact at the annual maximum in 36 CE. \href{https://stonexsky.github.io/skyscapeR/manual/a08-target-ranges.html}{A08 study}.
-}
 }

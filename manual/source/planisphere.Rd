@@ -112,6 +112,13 @@ and point size is a graphical brightness indicator. For a particular site and
 instant use \code{\link{sketchSky}} with a georeferenced horizon.
 }
 
+\section{Scientific checks}{
+
+\itemize{
+\item The Milky Way lookup recovered all 4,323,600 stored classes and agreed across the longitude seam. Independent tracing of the outline remains open. \href{https://stonexsky.github.io/skyscapeR/manual/sky-rendering.html#mw-grid-check}{V02 study}.
+}
+}
+
 \examples{
 \dontrun{
 if (requireNamespace("swephRdata", quietly = TRUE)) {
@@ -130,10 +137,4 @@ Astrodienst. Swiss Ephemeris programmer's manual.
 }
 \seealso{
 \code{\link{plotAzimuth}}, \code{\link{plotBars}}, \code{\link{orbit}}, \code{\link{sketchSky}}
-}
-
-\section{Scientific checks}{
-\itemize{
-\item The Milky Way lookup recovered all 4,323,600 stored classes and agreed across the longitude seam. Independent tracing of the outline remains open. \href{https://stonexsky.github.io/skyscapeR/manual/sky-rendering.html#mw-grid-check}{V02 study}.
-}
 }

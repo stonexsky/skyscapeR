@@ -82,6 +82,13 @@ refraction, pressure and temperature recorded with the result.
 In W01 the shaded components matched the two intervals returned by hpdi() for a bimodal density. See the \href{https://stonexsky.github.io/skyscapeR/manual/w01-plot-geometry.html#w01-plot-geometry}{W01 check in the technical manual}.
 }
 
+\section{Scientific checks}{
+
+\itemize{
+\item All 192 drawing checks passed for the tested layouts, including seasonal markers, axis positions and identification labels. \href{https://stonexsky.github.io/skyscapeR/manual/w01-plot-geometry.html}{W01 study}.
+}
+}
+
 \examples{
 Az <- az.pdf(az=c(87,93), unc=3, verbose=FALSE)
 hor <- createHor(c(0,360), c(2,2), loc=c(35,-8,25))
@@ -91,10 +98,4 @@ plot(Dec, index=1, az=Az, hor=hor)
 }
 \seealso{
 \code{\link{az.pdf}}, \code{\link{dec.pdf}}, \code{\link{coordtrans}}, \code{\link{hpdi}}
-}
-
-\section{Scientific checks}{
-\itemize{
-\item All 192 drawing checks passed for the tested layouts, including seasonal markers, axis positions and identification labels. \href{https://stonexsky.github.io/skyscapeR/manual/w01-plot-geometry.html}{W01 study}.
-}
 }

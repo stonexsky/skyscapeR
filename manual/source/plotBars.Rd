@@ -94,6 +94,13 @@ confidence intervals. Use \code{\link{az.pdf}}, \code{\link{coordtrans}} and
 \code{\link{spd}} when the full measurement distributions are needed.
 }
 
+\section{Scientific checks}{
+
+\itemize{
+\item All 192 drawing checks passed for the tested layouts, including seasonal markers, axis positions and identification labels. \href{https://stonexsky.github.io/skyscapeR/manual/w01-plot-geometry.html}{W01 study}.
+}
+}
+
 \examples{
 # Plot some declination data:
 decs <- c(10, 12, -5, 4)
@@ -108,10 +115,4 @@ plotBars(c(-24,-23,23,24), unc=0.5, obj=targets)
 }
 \seealso{
 \code{\link{skyObject}}
-}
-
-\section{Scientific checks}{
-\itemize{
-\item All 192 drawing checks passed for the tested layouts, including seasonal markers, axis positions and identification labels. \href{https://stonexsky.github.io/skyscapeR/manual/w01-plot-geometry.html}{W01 study}.
-}
 }

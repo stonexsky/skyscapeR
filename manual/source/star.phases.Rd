@@ -21,8 +21,6 @@ star.phases(
 )
 }
 \arguments{
-\item{method}{Visibility model for first morning and last evening. Defaults to Schaefer. Select "purrington" for the passage-transition rule.}
-
 \item{star}{Either the star name or a \emph{skyscapeR.star} object.}
 
 \item{year}{The year of interest. Historical labels such as \code{"3700 BC"} are accepted by \code{\link{astroYear}}.}
@@ -53,16 +51,43 @@ visible with the naked eye. Defaults to 6.}
 
 \item{res}{Spacing of solar altitude samples in days, greater than zero and at
 most one. Default 1/144 day (ten minutes). Terrain crossings are refined separately.}
+
+\item{method}{Visibility model for first morning and last evening. Defaults to Schaefer. Select "purrington" for the passage-transition rule.}
 }
-\value{A skyscapeR.starphases object. The data and seasons tables describe the passage classification. In metadata, events records the event, schematic day, solar.longitude, local date.julian, method and numeric model.day. Use date.julian with \code{\link{riseset}} and calendar = "J" to locate a crossing. In Schaefer mode visibility.calendar contains morning and evening flags for each local date in the requested Gregorian astronomical year. local.jd is the Julian day number at 00:00 UT for that date label. The horizon.status field describes clearance from the supplied skyline.}
-\description{Estimate seasonal opportunities for naked-eye stellar visibility.}
-\details{The default uses Schaefer's directional twilight brightness and Hecht's naked-eye point-source threshold for heliacal rising (first morning visibility) and acronycal setting (last evening visibility). On each local mean-solar date the calculation searches the terrain-clear rising branch before noon and descending branch after noon, with the Sun below the astronomical horizon. A transition marks the first qualifying morning following an unsuccessful morning, or the last qualifying evening preceding an unsuccessful evening. Solar altitude, stellar zenith distance and the difference in azimuth determine the twilight background. The limiting magnitude sets the dark zenith reference. Rozenberg airmass and the extinction coefficient attenuate the star. Stellar clearance and extinction use the selected apparent or geometric altitude. Solar altitude in the twilight equation is geometric.
+\value{
+A skyscapeR.starphases object. The data and seasons tables describe the passage classification. In metadata, events records the event, schematic day, solar.longitude, local date.julian, method and numeric model.day. Use date.julian with \code{\link{riseset}} and calendar = "J" to locate a crossing. In Schaefer mode visibility.calendar contains morning and evening flags for each local date in the requested Gregorian astronomical year. local.jd is the Julian day number at 00:00 UT for that date label. The horizon.status field describes clearance from the supplied skyline.
+}
+\description{
+Estimate seasonal opportunities for naked-eye stellar visibility.
+}
+\details{
+The default uses Schaefer's directional twilight brightness and Hecht's naked-eye point-source threshold for heliacal rising (first morning visibility) and acronycal setting (last evening visibility). On each local mean-solar date the calculation searches the terrain-clear rising branch before noon and descending branch after noon, with the Sun below the astronomical horizon. A transition marks the first qualifying morning following an unsuccessful morning, or the last qualifying evening preceding an unsuccessful evening. Solar altitude, stellar zenith distance and the difference in azimuth determine the twilight background. The limiting magnitude sets the dark zenith reference. Rozenberg airmass and the extinction coefficient attenuate the star. Stellar clearance and extinction use the selected apparent or geometric altitude. Solar altitude in the twilight equation is geometric.
 
 The passage bands, phase type, heliacal setting and acronycal rising use Purrington's altitude-difference rule on a 365-sample solar-longitude cycle. The solar.alt cutoff and alt.rs passage ceiling apply to this classification. Therefore a Schaefer event marker may lie inside a passage band. Selecting the Purrington method also derives first morning and last evening from the passage transitions. A horizon object must cover all bearings. With coordinates, alt.hor supplies the constant skyline.
 
-The Schaefer fit was developed for twilight near the horizon. Searches at high latitudes or far from the solar azimuth can extend outside its empirical range. The calculation assumes a clear sky and a fixed observer limit. Moonlight, weather and observer adaptation can affect field sightings. Treat an integrated cluster magnitude as a single unresolved target.}
-\section{Accuracy of first and last visibility dates}{Across 56 recorded dates, heliacal rising fell within seven days of 22 of 23 first morning sightings. The median prediction was two days early. Acronycal setting fell within seven days of 21 of 33 last evening sightings. The median prediction was five days late. A week is a practical search window. Larger discrepancies occur, especially at dusk. These results apply to the two tested events. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#v01-observations}{V01 observed dates and scientific checks}.}
-\section{Workflow checks}{\href{https://stonexsky.github.io/skyscapeR/manual/w02-field-to-sky.html}{W02 field-to-sky replay} checks the Gacrux event at Skorba West. \href{https://stonexsky.github.io/skyscapeR/manual/h07-panorama-coverage.html}{H07 skyline coverage} checks terrain inputs. \href{https://stonexsky.github.io/skyscapeR/manual/a03-stellar-positions.html}{A03 stellar positions} checks catalogue propagation.}
+The Schaefer fit was developed for twilight near the horizon. Searches at high latitudes or far from the solar azimuth can extend outside its empirical range. The calculation assumes a clear sky and a fixed observer limit. Moonlight, weather and observer adaptation can affect field sightings. Treat an integrated cluster magnitude as a single unresolved target.
+}
+\section{Accuracy of first and last visibility dates}{
+
+Across 56 recorded dates, heliacal rising fell within seven days of 22 of 23 first morning sightings. The median prediction was two days early. Acronycal setting fell within seven days of 21 of 33 last evening sightings. The median prediction was five days late. A week is a practical search window. Larger discrepancies occur, especially at dusk. These results apply to the two tested events. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#v01-observations}{V01 observed dates and scientific checks}.
+}
+
+\section{Workflow checks}{
+
+\href{https://stonexsky.github.io/skyscapeR/manual/w02-field-to-sky.html}{W02 field-to-sky replay} checks the Gacrux event at Skorba West. \href{https://stonexsky.github.io/skyscapeR/manual/h07-panorama-coverage.html}{H07 skyline coverage} checks terrain inputs. \href{https://stonexsky.github.io/skyscapeR/manual/a03-stellar-positions.html}{A03 stellar positions} checks catalogue propagation.
+}
+
+\section{Scientific checks}{
+
+\itemize{
+\item A partial photographic horizon returned missing altitudes outside its sector. Full-sky event searches rejected it and accepted the complete profile. \href{https://stonexsky.github.io/skyscapeR/manual/h07-panorama-coverage.html}{H07 study}.
+\item The zero-declination track crossed a level skyline at 90 and 270 degrees at 50 degrees north. The study also checks irregular skylines and JPL crossings. \href{https://stonexsky.github.io/skyscapeR/manual/a04-stellar-crossings.html}{A04 study}.
+\item First-morning dates fell within seven days of 22 of 23 sightings and last-evening dates within seven days of 21 of 33. The respective median predictions were two days early and five days late. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#v01-observations}{V01 study}.
+\item With extinction of 0.2 magnitudes per airmass, transmission was 0.149 at 5 degrees and 0.832 at the zenith under the adopted law. \href{https://stonexsky.github.io/skyscapeR/manual/sky-rendering.html#extinction-check}{V05 study}.
+\item The field-to-sky replay recovered the Gacrux position between the Skorba West entrance edges, 2.41 degrees above the measured skyline at the illustrated instant. \href{https://stonexsky.github.io/skyscapeR/manual/w02-field-to-sky.html}{W02 study}.
+}
+}
+
 \examples{
 \dontrun{
 if (requireNamespace("swephRdata", quietly = TRUE)) {
@@ -99,21 +124,16 @@ Schaefer, B. E. (1993). Astronomy and the Limits of Vision. Vistas in Astronomy 
 Schaefer, B. E. (1987). Heliacal Rise Phenomena. Journal for the History of Astronomy 18, S19-S33. \doi{10.1177/002182868701801103}.
 
 Brady, B. (2015). Star Phases: the Naked-eye Astronomy of the Old Kingdom Pyramid Texts. In F. Silva and N. Campion (eds), Skyscapes: The Role and Importance of the Sky in Archaeology. Oxbow Books, pp. 76-86.
-
-Krisciunas, K. and Schaefer, B. E. (1991). A model of the brightness
-of moonlight. PASP 103, 1033-1039 (equation 14 for extinction airmass).
-\doi{10.1086/132921}.
 }
 \seealso{
 \code{\link{plot.skyscapeR.starphases}}, \code{\link{riseset}}, \code{\link{sketchSky}}, \code{\link{skyStep}}, \code{\link{star}}
 }
 
-\section{Scientific checks}{
+\section{Additional stellar visibility checks}{
 \itemize{
-\item A partial photographic horizon returned missing altitudes outside its sector. Full-sky event searches rejected it and accepted the complete profile. \href{https://stonexsky.github.io/skyscapeR/manual/h07-panorama-coverage.html}{H07 study}.
-\item The zero-declination track crossed a level skyline at 90 and 270 degrees at 50 degrees north. The study also checks irregular skylines and JPL crossings. \href{https://stonexsky.github.io/skyscapeR/manual/a04-stellar-crossings.html}{A04 study}.
-\item First-morning dates fell within seven days of 22 of 23 sightings and last-evening dates within seven days of 21 of 33. The respective median predictions were two days early and five days late. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#v01-observations}{V01 study}.
-\item With extinction of 0.2 magnitudes per airmass, transmission was 0.149 at 5 degrees and 0.832 at the zenith under the adopted law. \href{https://stonexsky.github.io/skyscapeR/manual/sky-rendering.html#extinction-check}{V05 study}.
-\item The field-to-sky replay recovered the Gacrux position between the Skorba West entrance edges, 2.41 degrees above the measured skyline at the illustrated instant. \href{https://stonexsky.github.io/skyscapeR/manual/w02-field-to-sky.html}{W02 study}.
+\item The detection criterion matched 27 of 45 observing sessions used in the development of the Schaefer model. Six separate Sirius first-morning predictions fell on the recorded sighting date or up to three days earlier. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#detections-and-unsuccessful-searches}{Study details}.
+\item A replay of 12 timed records included three principal Sirius sightings. Only Seattle 2003 crossed the natural-sketch contrast threshold within the tested time window. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#timed-sirius-sightings}{Study details}.
+\item Of 28 published Schaefer reference calculations, 20 agreed within one day. The high-latitude Izar discrepancy remained about five days after finer sampling. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#published-reference-calculations}{Study details}.
+\item Seasonal and dawn-sketch dates agreed within seven days in 76 of 80 comparisons. Five additional southern stars agreed within two days. This comparison measures agreement between models under the stated assumptions. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#comparison-with-a-dawn-sky-reconstruction}{Study details}.
 }
 }

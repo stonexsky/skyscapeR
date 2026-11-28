@@ -79,6 +79,19 @@ leaves observer elevation unknown. Add a finite measured elevation before
 using functions, such as \code{\link{sketchSky}}, that require it.
 }
 
+\section{Scientific validation}{
+
+H05 examines bearing and altitude errors at withheld synthetic landmarks. \href{https://stonexsky.github.io/skyscapeR/manual/photographic-horizons.html#h05-scientific}{H05 scientific validation}.
+}
+
+\section{Scientific checks}{
+
+\itemize{
+\item At eight withheld landmarks in a tilted synthetic panorama, both bearing and skyline altitude were recovered to within one image pixel. \href{https://stonexsky.github.io/skyscapeR/manual/photographic-horizons.html#h05-scientific}{H05 study}.
+\item A partial photographic horizon returned missing altitudes outside its sector. Full-sky event searches rejected it and accepted the complete profile. \href{https://stonexsky.github.io/skyscapeR/manual/h07-panorama-coverage.html}{H07 study}.
+}
+}
+
 \examples{
 \dontrun{
 # Known bearing at pixel (1240, 380) in a level, cropped panorama
@@ -90,15 +103,4 @@ plot(h, show.skyline = TRUE)
 }
 \seealso{
 \code{\link{hor2alt}}, \code{\link{exportPanorama}}
-}
-
-\section{Scientific validation}{
-H05 examines bearing and altitude errors at withheld synthetic landmarks. \href{https://stonexsky.github.io/skyscapeR/manual/photographic-horizons.html#h05-scientific}{H05 scientific validation}.
-}
-
-\section{Scientific checks}{
-\itemize{
-\item At eight withheld landmarks in a tilted synthetic panorama, both bearing and skyline altitude were recovered to within one image pixel. \href{https://stonexsky.github.io/skyscapeR/manual/photographic-horizons.html#h05-scientific}{H05 study}.
-\item A partial photographic horizon returned missing altitudes outside its sector. Full-sky event searches rejected it and accepted the complete profile. \href{https://stonexsky.github.io/skyscapeR/manual/h07-panorama-coverage.html}{H07 study}.
-}
 }

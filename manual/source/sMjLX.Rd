@@ -41,6 +41,18 @@ defines a target limit; it does not search a time series for an actual lunar eve
 Sprajc (2016) describes the limits set by obliquity and the mean lunar
 inclination. This package also includes the fixed 0.145-degree term above.
 }
+\section{Scientific validation}{
+
+A06 examines geocentric lunar and planetary limits against independent extrema. \href{https://stonexsky.github.io/skyscapeR/manual/celestial-targets.html#a06-scientific}{A06 scientific validation}.
+}
+
+\section{Scientific checks}{
+
+\itemize{
+\item Four lunar standstill limits agreed with the monthly reference tables to within 0.019 degrees. The study also examines sampling of planetary extrema. \href{https://stonexsky.github.io/skyscapeR/manual/celestial-targets.html#a06-scientific}{A06 study}.
+}
+}
+
 \examples{
 # Southern major Lunar Extreme geocentric declination for year 2501 BC:
 sMjLX(-2500)
@@ -54,14 +66,4 @@ sMjLX(-2500, loc=50)
 \seealso{
 \code{\link{nmnLX}}, \code{\link{smnLX}}, \code{\link{nMjLX}},
 \code{\link{parallax.corr}}
-}
-
-\section{Scientific validation}{
-A06 examines geocentric lunar and planetary limits against independent extrema. \href{https://stonexsky.github.io/skyscapeR/manual/celestial-targets.html#a06-scientific}{A06 scientific validation}.
-}
-
-\section{Scientific checks}{
-\itemize{
-\item Four lunar standstill limits agreed with the monthly reference tables to within 0.019 degrees. The study also examines sampling of planetary extrema. \href{https://stonexsky.github.io/skyscapeR/manual/celestial-targets.html#a06-scientific}{A06 study}.
-}
 }

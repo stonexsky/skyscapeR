@@ -43,6 +43,13 @@ sunset bearing.
 A05 checked the local June solar limit against annual obliquity and the specified parallax correction. See the \href{https://stonexsky.github.io/skyscapeR/manual/a05-solar-limits.html#a05-solar-limits}{A05 check in the technical manual}.
 }
 
+\section{Scientific checks}{
+
+\itemize{
+\item All 121 checks of solar dates, seasonal instants and limiting declinations passed against their respective references. \href{https://stonexsky.github.io/skyscapeR/manual/a05-solar-limits.html}{A05 study}.
+}
+}
+
 \examples{
 # June Solstice geocentric declination for year 4001 BC:
 jS(-4000)
@@ -54,10 +61,4 @@ jS(-4000, loc=50)
 \code{\link{obliquity}}, \code{\link{dS}}, \code{\link{eq}},
 \code{\link{zenith}}, \code{\link{antizenith}}, \code{\link{spatial.equinox}},
 \code{\link{parallax.corr}}
-}
-
-\section{Scientific checks}{
-\itemize{
-\item All 121 checks of solar dates, seasonal instants and limiting declinations passed against their respective references. \href{https://stonexsky.github.io/skyscapeR/manual/a05-solar-limits.html}{A05 study}.
-}
 }

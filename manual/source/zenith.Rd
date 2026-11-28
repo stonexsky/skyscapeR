@@ -36,6 +36,13 @@ a declination criterion rather than the dates of the passages.
 A05 verified the geometric zenith declination and tropical-boundary eligibility at two epochs. See the \href{https://stonexsky.github.io/skyscapeR/manual/a05-solar-limits.html#a05-solar-limits}{A05 check in the technical manual}.
 }
 
+\section{Scientific checks}{
+
+\itemize{
+\item All 121 checks of solar dates, seasonal instants and limiting declinations passed against their respective references. \href{https://stonexsky.github.io/skyscapeR/manual/a05-solar-limits.html}{A05 study}.
+}
+}
+
 \examples{
 # Zenith sun declination for Mexico City:
 zenith(19.419)
@@ -46,10 +53,4 @@ zenith(51.507)
 \seealso{
 \code{\link{jS}}, \code{\link{dS}}, \code{\link{eq}},
 \code{\link{antizenith}}, \code{\link{spatial.equinox}}, \code{\link{parallax.corr}}
-}
-
-\section{Scientific checks}{
-\itemize{
-\item All 121 checks of solar dates, seasonal instants and limiting declinations passed against their respective references. \href{https://stonexsky.github.io/skyscapeR/manual/a05-solar-limits.html}{A05 study}.
-}
 }

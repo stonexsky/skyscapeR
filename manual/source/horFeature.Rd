@@ -107,6 +107,13 @@ Save feature objects separately for reproducibility. They contain packed vector
 geometry and settings, but no DEM or PNG. The horizon stores compact settings,
 feature counts and a geometry checksum, with its PNG linked externally as usual.
 }
+\section{Scientific checks}{
+
+\itemize{
+\item Across 32 synthetic wall panoramas, the largest numerical skyline discrepancy was 0.0261 degrees. Pixel width affected the displayed width of the opening. \href{https://stonexsky.github.io/skyscapeR/manual/h04-feature-resolution.html}{H04 study}.
+}
+}
+
 \examples{
 if (requireNamespace("terra", quietly=TRUE)) {
   points <- terra::vect(data.frame(x=c(-1.75,-1.751), y=c(51.19,51.191),
@@ -128,10 +135,4 @@ plot(hor)
 \seealso{
 \code{\link{createHor}}, \code{\link{demPalettes}},
 \code{\link{exportStellarium}}, \code{\link{plot.skyscapeR.horizon}}
-}
-
-\section{Scientific checks}{
-\itemize{
-\item Across 32 synthetic wall panoramas, the largest numerical skyline discrepancy was 0.0261 degrees. Pixel width affected the displayed width of the opening. \href{https://stonexsky.github.io/skyscapeR/manual/h04-feature-resolution.html}{H04 study}.
-}
 }

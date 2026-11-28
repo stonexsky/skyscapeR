@@ -50,13 +50,13 @@ extinction to star symbols and the integrated magnitudes of supported clusters.
 It does not limit constellation endpoints, the Sun, Moon or planets. Raising
 the cutoff includes additional stars only where the catalogue supplies them.}
 
-\item{band.extinction}{Logical. Defaults to TRUE. Set to FALSE to disable Milky Way extinction in publication styles. Natural style already applies it.}
-
 \item{k}{Non-negative visual extinction coefficient in magnitudes per airmass
 for natural style. Defaults to \code{\link{skyscapeR.vars}()$k}, initially 0.2.
 This clear-sky baseline is an assumption, not an estimate of the site's weather.
 Zero removes extinction and the modelled lunar scattering. Publication styles
 do not apply extinction to symbols.}
+
+\item{band.extinction}{Logical. Defaults to TRUE. Set to FALSE to disable Milky Way extinction in publication styles. Natural style already applies it.}
 }
 \value{
 An object of classes \code{skyscapeR.sketch} and \code{skyscapeR.sky}.
@@ -169,7 +169,13 @@ alone is insufficient to predict first detection (Crumey 2014).
 }
 
 \section{Using a sketch with a stellar phase date}{
+
 Use \code{\link{riseset}} to locate the terrain crossing and \code{\link{skyStep}} to follow the star through twilight. For first morning or last evening, inspect adjacent dates as well. A rendered symbol alone cannot establish naked-eye detection.
+}
+
+\section{Validation}{
+
+W02 verified the reconstructed Gacrux bearing and altitude at the same instant and viewpoint using direct equatorial coordinates and spherical geometry. See the \href{https://stonexsky.github.io/skyscapeR/manual/w02-field-to-sky.html#w02-field-to-sky}{W02 check in the technical manual}.
 }
 
 \section{Provenance}{
@@ -183,8 +189,22 @@ It does not identify ephemeris files, catalogue revisions or a development
 commit. Retain those and the analysis script separately for exact reproduction.
 }
 
-\section{Validation}{
-W02 verified the reconstructed Gacrux bearing and altitude at the same instant and viewpoint using direct equatorial coordinates and spherical geometry. See the \href{https://stonexsky.github.io/skyscapeR/manual/w02-field-to-sky.html#w02-field-to-sky}{W02 check in the technical manual}.
+\section{Observational validation}{
+
+Across 56 recorded dates, heliacal rising fell within seven days of 22 of 23 first morning sightings. The median prediction was two days early. Acronycal setting fell within seven days of 21 of 33 last evening sightings. The median prediction was five days late. A week is a practical search window. Larger discrepancies occur, especially at dusk. These results apply to the two tested events. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#v01-observations}{V01 observed dates and scientific checks}.
+}
+
+\section{Scientific checks}{
+
+\itemize{
+\item First-morning dates fell within seven days of 22 of 23 sightings and last-evening dates within seven days of 21 of 33. The respective median predictions were two days early and five days late. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#v01-observations}{V01 study}.
+\item The Milky Way lookup recovered all 4,323,600 stored classes and agreed across the longitude seam. Independent tracing of the outline remains open. \href{https://stonexsky.github.io/skyscapeR/manual/sky-rendering.html#mw-grid-check}{V02 study}.
+\item Twilight brightness had a mean absolute residual of 0.481 magnitudes against 22 held-out measurements. This benchmark covers twilight only. \href{https://stonexsky.github.io/skyscapeR/manual/sky-rendering.html#twilight-check}{V03 study}.
+\item Across six independent diffuse-light fields the residuals had both signs. The Carina normalisation alone could not account for the spatial differences. \href{https://stonexsky.github.io/skyscapeR/manual/v04-diffuse-photometry.html}{V04 study}.
+\item With extinction of 0.2 magnitudes per airmass, transmission was 0.149 at 5 degrees and 0.832 at the zenith under the adopted law. \href{https://stonexsky.github.io/skyscapeR/manual/sky-rendering.html#extinction-check}{V05 study}.
+\item A one-minute native sky step retained the publication extinction setting. External Stellarium capture requires a separate comparison. \href{https://stonexsky.github.io/skyscapeR/manual/sky-rendering.html#step-check}{V07 study}.
+\item The field-to-sky replay recovered the Gacrux position between the Skorba West entrance edges, 2.41 degrees above the measured skyline at the illustrated instant. \href{https://stonexsky.github.io/skyscapeR/manual/w02-field-to-sky.html}{W02 study}.
+}
 }
 
 \examples{
@@ -253,18 +273,11 @@ horizontal coordinates and planetary phenomena.
 \code{\link{importConstellations}}, \code{\link{skyscapeR.vars}}
 }
 
-\section{Observational validation}{
-Across 56 recorded dates, heliacal rising fell within seven days of 22 of 23 first morning sightings. The median prediction was two days early. Acronycal setting fell within seven days of 21 of 33 last evening sightings. The median prediction was five days late. A week is a practical search window. Larger discrepancies occur, especially at dusk. These results apply to the two tested events. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#v01-observations}{V01 observed dates and scientific checks}.
-}
-
-\section{Scientific checks}{
+\section{Additional stellar visibility checks}{
 \itemize{
-\item First-morning dates fell within seven days of 22 of 23 sightings and last-evening dates within seven days of 21 of 33. The respective median predictions were two days early and five days late. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#v01-observations}{V01 study}.
-\item The Milky Way lookup recovered all 4,323,600 stored classes and agreed across the longitude seam. Independent tracing of the outline remains open. \href{https://stonexsky.github.io/skyscapeR/manual/sky-rendering.html#mw-grid-check}{V02 study}.
-\item Twilight brightness had a mean absolute residual of 0.481 magnitudes against 22 held-out measurements. This benchmark covers twilight only. \href{https://stonexsky.github.io/skyscapeR/manual/sky-rendering.html#twilight-check}{V03 study}.
-\item Across six independent diffuse-light fields the residuals had both signs. The Carina normalisation alone could not account for the spatial differences. \href{https://stonexsky.github.io/skyscapeR/manual/v04-diffuse-photometry.html}{V04 study}.
-\item With extinction of 0.2 magnitudes per airmass, transmission was 0.149 at 5 degrees and 0.832 at the zenith under the adopted law. \href{https://stonexsky.github.io/skyscapeR/manual/sky-rendering.html#extinction-check}{V05 study}.
-\item A one-minute native sky step retained the publication extinction setting. External Stellarium capture requires a separate comparison. \href{https://stonexsky.github.io/skyscapeR/manual/sky-rendering.html#step-check}{V07 study}.
-\item The field-to-sky replay recovered the Gacrux position between the Skorba West entrance edges, 2.41 degrees above the measured skyline at the illustrated instant. \href{https://stonexsky.github.io/skyscapeR/manual/w02-field-to-sky.html}{W02 study}.
+\item The detection criterion matched 27 of 45 observing sessions used in the development of the Schaefer model. Six separate Sirius first-morning predictions fell on the recorded sighting date or up to three days earlier. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#detections-and-unsuccessful-searches}{Study details}.
+\item A replay of 12 timed records included three principal Sirius sightings. Only Seattle 2003 crossed the natural-sketch contrast threshold within the tested time window. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#timed-sirius-sightings}{Study details}.
+\item Of 28 published Schaefer reference calculations, 20 agreed within one day. The high-latitude Izar discrepancy remained about five days after finer sampling. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#published-reference-calculations}{Study details}.
+\item Seasonal and dawn-sketch dates agreed within seven days in 76 of 80 comparisons. Five additional southern stars agreed within two days. This comparison measures agreement between models under the stated assumptions. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#comparison-with-a-dawn-sky-reconstruction}{Study details}.
 }
 }

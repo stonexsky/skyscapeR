@@ -60,6 +60,19 @@ A supplied correction can likewise be shared or paired with each bearing.
 W02 checked north-crossing magnetic readings against the supplied corrections before passing true bearings into a skyline analysis. See the \href{https://stonexsky.github.io/skyscapeR/manual/w02-field-to-sky.html#w02-field-to-sky}{W02 check in the technical manual}.
 }
 
+\section{Scientific validation}{
+
+F01 examines magnetic and solar reductions against independent references. \href{https://stonexsky.github.io/skyscapeR/manual/field-reduction.html#f01-scientific}{F01 scientific validation}.
+}
+
+\section{Scientific checks}{
+
+\itemize{
+\item Three archived solar-sight pairs on one baseline gave bearing errors from -0.389 to +0.529 degrees against the Polaris reference. \href{https://stonexsky.github.io/skyscapeR/manual/field-reduction.html#f01-scientific}{F01 study}.
+\item The field-to-sky replay recovered the Gacrux position between the Skorba West entrance edges, 2.41 degrees above the measured skyline at the illustrated instant. \href{https://stonexsky.github.io/skyscapeR/manual/w02-field-to-sky.html}{W02 study}.
+}
+}
+
 \examples{
 loc <- c(35,-7, 100)
 mag.az <- c(89.5, 105, 109.5)
@@ -81,15 +94,4 @@ reduct.compass(hor, c(89.5,105,109.5), magdec=-2)
 }
 \seealso{
 \code{\link{mag.dec}}, \code{\link{az2dec}}, \code{\link{hor2alt}}
-}
-
-\section{Scientific validation}{
-F01 examines magnetic and solar reductions against independent references. \href{https://stonexsky.github.io/skyscapeR/manual/field-reduction.html#f01-scientific}{F01 scientific validation}.
-}
-
-\section{Scientific checks}{
-\itemize{
-\item Three archived solar-sight pairs on one baseline gave bearing errors from -0.389 to +0.529 degrees against the Polaris reference. \href{https://stonexsky.github.io/skyscapeR/manual/field-reduction.html#f01-scientific}{F01 study}.
-\item The field-to-sky replay recovered the Gacrux position between the Skorba West entrance edges, 2.41 degrees above the measured skyline at the illustrated instant. \href{https://stonexsky.github.io/skyscapeR/manual/w02-field-to-sky.html}{W02 study}.
-}
 }

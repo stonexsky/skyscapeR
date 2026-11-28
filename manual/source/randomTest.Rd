@@ -143,6 +143,15 @@ archaeological sampling design. Repeated searches over alternative subsets or
 models are not included in the within-fit local-cluster adjustment.
 }
 
+\section{Scientific checks}{
+
+\itemize{
+\item At nominal 5 percent, global rejection across tested uniform nulls with attainable ranks ranged from 4.25 to 5.85 percent. \href{https://stonexsky.github.io/skyscapeR/manual/s01-uniform-orientation.html}{S01 study}.
+\item The fixed uniform-null example returned a global probability of 0.4375 and an adjusted probability of 0.1875 for its cluster crossing north. \href{https://stonexsky.github.io/skyscapeR/manual/s03-scoring-checks.html}{S03 study}.
+\item The field-to-sky replay recovered the Gacrux position between the Skorba West entrance edges, 2.41 degrees above the measured skyline at the illustrated instant. \href{https://stonexsky.github.io/skyscapeR/manual/w02-field-to-sky.html}{W02 study}.
+}
+}
+
 \examples{
 \dontrun{
 # significance test for azimuth
@@ -172,12 +181,4 @@ North, B. V., Curtis, D. and Sham, P. C. (2002). A note on the calculation of em
 }
 \seealso{
 \code{\link{az.pdf}}, \code{\link{coordtrans}}, \code{\link{spd}}, \code{\link{hpdi}}, \code{\link{modelTest}}
-}
-
-\section{Scientific checks}{
-\itemize{
-\item At nominal 5 percent, global rejection across tested uniform nulls with attainable ranks ranged from 4.25 to 5.85 percent. \href{https://stonexsky.github.io/skyscapeR/manual/s01-uniform-orientation.html}{S01 study}.
-\item The fixed uniform-null example returned a global probability of 0.4375 and an adjusted probability of 0.1875 for its cluster crossing north. \href{https://stonexsky.github.io/skyscapeR/manual/s03-scoring-checks.html}{S03 study}.
-\item The field-to-sky replay recovered the Gacrux position between the Skorba West entrance edges, 2.41 degrees above the measured skyline at the illustrated instant. \href{https://stonexsky.github.io/skyscapeR/manual/w02-field-to-sky.html}{W02 study}.
-}
 }

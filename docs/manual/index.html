@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.8.26">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -38,7 +38,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-cc23d32240cbaf34ab1f66774c52bb80.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -834,8 +834,10 @@ follow(); window.addEventListener('hashchange', follow);})();
   <ul>
   <li><a href="#about-this-edition" id="toc-about-this-edition" class="nav-link active" data-scroll-target="#about-this-edition">About this edition</a>
   <ul class="collapse">
-  <li><a href="#finding-a-method" id="toc-finding-a-method" class="nav-link" data-scroll-target="#finding-a-method">Finding a method</a></li>
-  <li><a href="#finding-the-evidence" id="toc-finding-the-evidence" class="nav-link" data-scroll-target="#finding-the-evidence">Finding the evidence</a></li>
+  <li><a href="#what-the-manual-covers" id="toc-what-the-manual-covers" class="nav-link" data-scroll-target="#what-the-manual-covers">What the manual covers</a></li>
+  <li><a href="#how-to-use-the-manual" id="toc-how-to-use-the-manual" class="nav-link" data-scroll-target="#how-to-use-the-manual">How to use the manual</a></li>
+  <li><a href="#interpreting-the-evidence" id="toc-interpreting-the-evidence" class="nav-link" data-scroll-target="#interpreting-the-evidence">Interpreting the evidence</a></li>
+  <li><a href="#version-and-reproducibility" id="toc-version-and-reproducibility" class="nav-link" data-scroll-target="#version-and-reproducibility">Version and reproducibility</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -846,7 +848,7 @@ follow(); window.addEventListener('hashchange', follow);})();
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">skyscapeR technical manual</h1>
-<p class="subtitle lead">20 November 2026</p>
+<p class="subtitle lead">Version 2.0.0 — 28 November 2026</p>
 </div>
 
 
@@ -865,14 +867,36 @@ follow(); window.addEventListener('hashchange', follow);})();
 
 <section id="about-this-edition" class="level1 unnumbered">
 <h1 class="unnumbered">About this edition</h1>
-<p>This manual describes <strong>skyscapeR 2.0</strong>, development build 2.0.9018. It explains how a measured bearing becomes an astronomical result, which assumptions enter the calculation and how closely the result agrees with independent evidence.</p>
-<section id="finding-a-method" class="level2">
-<h2 class="anchored" data-anchor-id="finding-a-method">Finding a method</h2>
-<p>Use the <a href="./function-index.html">function index</a> for arguments, defaults and methodological notes. The <a href="./contents-plan.html">methods guide</a> groups calculations by research question. The <a href="./vignette-guide.html">vignette guide</a> follows the worked analysis from field observations to interpretation.</p>
+<p>This technical manual accompanies <strong>skyscapeR 2.0.0</strong>, an R package for investigating relationships between archaeological structures, landscapes and the sky. It documents the calculations used to reduce field observations, reconstruct horizons and celestial views, identify astronomical events and analyse patterns across sites. It also explains the assumptions, data sources and numerical choices that influence the results.</p>
+<p>The manual is intended for researchers using skyscapeR in their own analyses, readers evaluating published results and developers examining or extending the methods. Familiarity with basic R is helpful for following the examples. Individual chapters introduce the astronomical conventions and statistical concepts needed for their calculations.</p>
+<section id="what-the-manual-covers" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-manual-covers">What the manual covers</h2>
+<p>The methods follow several connected parts of a skyscape investigation.</p>
+<ul>
+<li><strong>Time and astronomical coordinates.</strong> Calendars, historical epochs, time zones, reference frames, ephemerides, refraction and parallax establish the conventions used throughout an analysis.</li>
+<li><strong>Field observations and landscape reconstruction.</strong> Compass and theodolite reduction, surveyed skylines, digital elevation models, photographic calibration and reconstructed archaeological features connect measurements and terrain to an observing position. Panorama import, shading and export support inspection and interchange.</li>
+<li><strong>Celestial targets and events.</strong> Bearing-to-declination conversion, solar and lunar limits, candidate searches, skyline crossings, lunar events and stellar phases support investigations at modern and prehistoric epochs.</li>
+<li><strong>Sky visualisation and visibility.</strong> Sky sketches, planispheres, constellation figures, twilight, extinction, lunar light, stellar and cluster brightness, and the Milky Way model explain how the package constructs a view and evaluates selected visibility conditions.</li>
+<li><strong>Measurement uncertainty and statistical inference.</strong> Probability distributions, coordinate transformations, summed densities, highest-density intervals and simulations under random-orientation or specified null models support comparisons among sites. The chapters explain the interpretation of global and local significance.</li>
+<li><strong>Verification and reproducibility.</strong> Numerical tests, comparisons with independent calculations, field measurements and observed visibility dates document the evidence available for particular functions and parameter ranges.</li>
+</ul>
 </section>
-<section id="finding-the-evidence" class="level2">
-<h2 class="anchored" data-anchor-id="finding-the-evidence">Finding the evidence</h2>
-<p>The <a href="./study-register.html">study register</a> distinguishes numerical checks, field comparisons and empirical calibration. For site horizons, start with <a href="./h01-field-validation.html">surveyed altitude residuals</a> and <a href="./h02-skyline-comparison.html">matched skyline comparisons</a>. For visibility, see the <a href="./sky-rendering.html">Milky Way and diffuse brightness model</a> and <a href="./heliacal-rising.html">heliacal-rising dates</a>. For statistical inference, see <a href="./s01-uniform-orientation.html">uniform bearings</a>, <a href="./s02-specified-models.html">specified null models</a> and <a href="./s03-scoring-checks.html">Monte Carlo scores</a>.</p>
+<section id="how-to-use-the-manual" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-use-the-manual">How to use the manual</h2>
+<p>Start with the <a href="./contents-plan.html">methods guide</a> to find a chapter by research question. Follow the <a href="./vignette-guide.html">vignette guide</a> for worked workflows connecting data input, a single-site investigation and analysis across several sites.</p>
+<p>For a particular function, use the <a href="./function-index.html">function index</a>. Its entries connect the arguments and defaults to methodological explanations, related functions and relevant checks. The accompanying R help pages provide the callable interface, return values and examples.</p>
+<p>The methods chapters explain why a calculation takes its present form and which choices require attention. They can be read individually, with cross-links supplying the background needed to follow a calculation into another part of the package.</p>
+</section>
+<section id="interpreting-the-evidence" class="level2">
+<h2 class="anchored" data-anchor-id="interpreting-the-evidence">Interpreting the evidence</h2>
+<p>The <a href="./study-register.html">study register</a> brings together numerical verification, comparisons with independent implementations, field validation and empirical calibration. Each study’s inputs, assumptions and scope determine what its results establish. Consult the study alongside its methods chapter when deciding whether a reported accuracy or limitation applies to your own site, epoch or observing conditions.</p>
+<p>For terrain, begin with the <a href="./h01-field-validation.html">surveyed altitude comparisons</a> and <a href="./h02-skyline-comparison.html">comparisons among skyline sources</a>. For sky visibility, consult the <a href="./sky-rendering.html">sky-rendering methods</a> and <a href="./heliacal-rising.html">observed heliacal-rising and last-visibility dates</a>. For orientation tests, see the <a href="./s01-uniform-orientation.html">random-orientation study</a>, <a href="./s02-specified-models.html">specified-model study</a> and <a href="./s03-scoring-checks.html">Monte Carlo scoring checks</a>. Open questions and limitations are recorded with the relevant methods and studies.</p>
+<p>Archaeological interpretation also requires evidence about chronology, construction, use, landscape change and cultural context. A calculated target, reconstructed view or statistical result contributes to that assessment through the assumptions stated in the analysis.</p>
+</section>
+<section id="version-and-reproducibility" class="level2">
+<h2 class="anchored" data-anchor-id="version-and-reproducibility">Version and reproducibility</h2>
+<p>This edition describes the 2.0.0 release candidate. The <a href="https://github.com/stonexsky/skyscapeR/blob/development-2.0/README.md#migrating-from-skyscaper-12-to-20">README migration guide</a> explains the transition from version 1.2, including changes that require earlier results to be recalculated.</p>
+<p>For reproducibility, retain the package version, analysis scripts, original measurements, horizon or elevation data, ephemeris files and the settings used for dates, atmospheric conditions, uncertainty distributions and simulations. The study pages link to available results and reproduction materials, and the <a href="./function-methods.html">function catalogue</a> links to the package source accompanying this edition.</p>
 
 
 </section>

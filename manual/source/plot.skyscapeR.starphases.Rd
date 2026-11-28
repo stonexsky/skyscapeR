@@ -97,6 +97,14 @@ sequence and colours; the circular layout makes the cycle boundary explicit.
 Labels wrap and shrink to fit; crowded comparisons need a larger device.
 }
 
+\section{Scientific checks}{
+
+\itemize{
+\item First-morning dates fell within seven days of 22 of 23 sightings and last-evening dates within seven days of 21 of 33. The respective median predictions were two days early and five days late. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#v01-observations}{V01 study}.
+\item All 192 drawing checks passed for the tested layouts, including seasonal markers, axis positions and identification labels. \href{https://stonexsky.github.io/skyscapeR/manual/w01-plot-geometry.html}{W01 study}.
+}
+}
+
 \examples{
 \dontrun{
 if (requireNamespace("swephRdata", quietly = TRUE)) {
@@ -115,11 +123,4 @@ if (requireNamespace("swephRdata", quietly = TRUE)) {
 }
 \seealso{
 \code{\link{star.phases}}
-}
-
-\section{Scientific checks}{
-\itemize{
-\item First-morning dates fell within seven days of 22 of 23 sightings and last-evening dates within seven days of 21 of 33. The respective median predictions were two days early and five days late. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#v01-observations}{V01 study}.
-\item All 192 drawing checks passed for the tested layouts, including seasonal markers, axis positions and identification labels. \href{https://stonexsky.github.io/skyscapeR/manual/w01-plot-geometry.html}{W01 study}.
-}
 }

@@ -196,6 +196,13 @@
 #' \item A one-minute native sky step retained the publication extinction setting. External Stellarium capture requires a separate comparison. \href{https://stonexsky.github.io/skyscapeR/manual/sky-rendering.html#step-check}{V07 study}.
 #' \item The field-to-sky replay recovered the Gacrux position between the Skorba West entrance edges, 2.41 degrees above the measured skyline at the illustrated instant. \href{https://stonexsky.github.io/skyscapeR/manual/w02-field-to-sky.html}{W02 study}.
 #' }
+#' @section Additional stellar visibility checks:
+#' \itemize{
+#' \item The detection criterion matched 27 of 45 observing sessions used in the development of the Schaefer model. Six separate Sirius first-morning predictions fell on the recorded sighting date or up to three days earlier. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#detections-and-unsuccessful-searches}{Study details}.
+#' \item A replay of 12 timed records included three principal Sirius sightings. Only Seattle 2003 crossed the natural-sketch contrast threshold within the tested time window. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#timed-sirius-sightings}{Study details}.
+#' \item Of 28 published Schaefer reference calculations, 20 agreed within one day. The high-latitude Izar discrepancy remained about five days after finer sampling. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#published-reference-calculations}{Study details}.
+#' \item Seasonal and dawn-sketch dates agreed within seven days in 76 of 80 comparisons. Five additional southern stars agreed within two days. This comparison measures agreement between models under the stated assumptions. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#comparison-with-a-dawn-sky-reconstruction}{Study details}.
+#' }
 sketchSky <- function(hor, jd=NULL, time=NULL, timezone, calendar,
                       display=list(), style=c("natural","publication-colour","publication-mono"), max.mag=6, k=skyscapeR.vars()$k, band.extinction=TRUE) {
   if (!is.logical(band.extinction) || length(band.extinction)!=1L || is.na(band.extinction)) stop("band.extinction must be TRUE or FALSE.")

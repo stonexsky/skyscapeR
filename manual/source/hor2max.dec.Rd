@@ -33,17 +33,18 @@ search sector may miss a more extreme sightline elsewhere.
 A05 recovered a limiting sightline within the northern search sector on a synthetic skyline with an interior crest. See the \href{https://stonexsky.github.io/skyscapeR/manual/a05-solar-limits.html#a05-solar-limits}{A05 check in the technical manual}.
 }
 
+\section{Scientific checks}{
+
+\itemize{
+\item All 121 checks of solar dates, seasonal instants and limiting declinations passed against their respective references. \href{https://stonexsky.github.io/skyscapeR/manual/a05-solar-limits.html}{A05 study}.
+\item The Sirius target screen recovered two disjoint intervals in the test band and a single contact at the annual maximum in 36 CE. \href{https://stonexsky.github.io/skyscapeR/manual/a08-target-ranges.html}{A08 study}.
+}
+}
+
 \examples{
 hor <- malta_horizons[[1]]
 hor2max.dec(hor)
 }
 \seealso{
 \code{\link{createHor}}, \code{\link{downloadHWT}}, \code{\link{createHWT}}, \code{\link{exportHor}}, \code{\link{hor2alt}}, \code{\link{hor2min.dec}}
-}
-
-\section{Scientific checks}{
-\itemize{
-\item All 121 checks of solar dates, seasonal instants and limiting declinations passed against their respective references. \href{https://stonexsky.github.io/skyscapeR/manual/a05-solar-limits.html}{A05 study}.
-\item The Sirius target screen recovered two disjoint intervals in the test band and a single contact at the annual maximum in 36 CE. \href{https://stonexsky.github.io/skyscapeR/manual/a08-target-ranges.html}{A08 study}.
-}
 }

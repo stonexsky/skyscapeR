@@ -34,6 +34,13 @@ in degrees; no equinox date, event time or horizon crossing is calculated.
 A05 checked the equinoctial declination reference separately from the dates of the astronomical equinoxes. See the \href{https://stonexsky.github.io/skyscapeR/manual/a05-solar-limits.html#a05-solar-limits}{A05 check in the technical manual}.
 }
 
+\section{Scientific checks}{
+
+\itemize{
+\item All 121 checks of solar dates, seasonal instants and limiting declinations passed against their respective references. \href{https://stonexsky.github.io/skyscapeR/manual/a05-solar-limits.html}{A05 study}.
+}
+}
+
 \examples{
 # Equinoctial geocentric declination:
 eq()
@@ -46,10 +53,4 @@ eq(loc=50)
 }
 \seealso{
 \code{\link{obliquity}}, \code{\link{jS}}, \code{\link{zenith}}, \code{\link{antizenith}}, \code{\link{spatial.equinox}}, \code{\link{parallax.corr}}, \code{\link{dS}}
-}
-
-\section{Scientific checks}{
-\itemize{
-\item All 121 checks of solar dates, seasonal instants and limiting declinations passed against their respective references. \href{https://stonexsky.github.io/skyscapeR/manual/a05-solar-limits.html}{A05 study}.
-}
 }

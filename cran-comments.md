@@ -1,4 +1,4 @@
-# skyscapeR submission comments (working draft)
+# skyscapeR 2.0.0 submission comments (working draft)
 
 ## Submission history
 
@@ -23,6 +23,14 @@ published analyses. The README contains migration instructions.
 
 The package unpacks its stellar catalogue in session-temporary storage.
 Bundled data credits and terms are documented in COPYRIGHTS.
+
+## Preparation checks
+
+On 28 November 2026 the 2.0.0 source package built and installed on Linux
+with R 4.5.3. The vignette rebuilt with swephRdata available.
+All 78 Rd help files parsed successfully. The manual coverage check passed
+for 76 function entries, 523 formal arguments and 23 vignette topics.
+The validation register's 156 study/function associations have help links.
 
 ## R CMD check results
 

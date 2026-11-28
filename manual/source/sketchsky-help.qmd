@@ -76,10 +76,6 @@ extinction to star symbols and the integrated magnitudes of supported clusters.
 It does not limit constellation endpoints, the Sun, Moon or planets. Raising
 the cutoff includes additional stars only where the catalogue supplies them.</p>
 </td></tr>
-<tr><td><code id="sketchSky_+3A_band.extinction">band.extinction</code></td>
-<td>
-<p>Logical. Defaults to TRUE. Set to FALSE to disable Milky Way extinction in publication styles. Natural style already applies it.</p>
-</td></tr>
 <tr><td><code id="sketchSky_+3A_k">k</code></td>
 <td>
 <p>Non-negative visual extinction coefficient in magnitudes per airmass
@@ -87,6 +83,10 @@ for natural style. Defaults to <code>skyscapeR.vars()$k</code>, initially 0.2.
 This clear-sky baseline is an assumption, not an estimate of the site's weather.
 Zero removes extinction and the modelled lunar scattering. Publication styles
 do not apply extinction to symbols.</p>
+</td></tr>
+<tr><td><code id="sketchSky_+3A_band.extinction">band.extinction</code></td>
+<td>
+<p>Logical. Defaults to TRUE. Set to FALSE to disable Milky Way extinction in publication styles. Natural style already applies it.</p>
 </td></tr>
 </table>
 
@@ -211,6 +211,12 @@ alone is insufficient to predict first detection (Crumey 2014).
 </p>
 
 
+<h3>Validation</h3>
+
+<p>W02 verified the reconstructed Gacrux bearing and altitude at the same instant and viewpoint using direct equatorial coordinates and spherical geometry. See the <a href="w02-field-to-sky.html#w02-field-to-sky">W02 check in the technical manual</a>.
+</p>
+
+
 <h3>Provenance</h3>
 
 <p>Structured results carry a <code>provenance</code> attribute. Read it with
@@ -220,12 +226,6 @@ This attribute adds no list entries or table columns. Ordinary subsetting or
 transformations may discard attributes; save the original result for reference.
 It does not identify ephemeris files, catalogue revisions or a development
 commit. Retain those and the analysis script separately for exact reproduction.
-</p>
-
-
-<h3>Validation</h3>
-
-<p>W02 verified the reconstructed Gacrux bearing and altitude at the same instant and viewpoint using direct equatorial coordinates and spherical geometry. See the <a href="w02-field-to-sky.html#w02-field-to-sky">W02 check in the technical manual</a>.
 </p>
 
 
@@ -258,6 +258,25 @@ commit. Retain those and the analysis script separately for exact reproduction.
 </p>
 </li>
 <li><p> The field-to-sky replay recovered the Gacrux position between the Skorba West entrance edges, 2.41 degrees above the measured skyline at the illustrated instant. <a href="w02-field-to-sky.html">W02 study</a>.
+</p>
+</li></ul>
+
+
+
+<h3>Additional stellar visibility checks</h3>
+
+
+<ul>
+<li><p> The detection criterion matched 27 of 45 observing sessions used in the development of the Schaefer model. Six separate Sirius first-morning predictions fell on the recorded sighting date or up to three days earlier. <a href="heliacal-rising.html#detections-and-unsuccessful-searches">Study details</a>.
+</p>
+</li>
+<li><p> A replay of 12 timed records included three principal Sirius sightings. Only Seattle 2003 crossed the natural-sketch contrast threshold within the tested time window. <a href="heliacal-rising.html#timed-sirius-sightings">Study details</a>.
+</p>
+</li>
+<li><p> Of 28 published Schaefer reference calculations, 20 agreed within one day. The high-latitude Izar discrepancy remained about five days after finer sampling. <a href="heliacal-rising.html#published-reference-calculations">Study details</a>.
+</p>
+</li>
+<li><p> Seasonal and dawn-sketch dates agreed within seven days in 76 of 80 comparisons. Five additional southern stars agreed within two days. This comparison measures agreement between models under the stated assumptions. <a href="heliacal-rising.html#comparison-with-a-dawn-sky-reconstruction">Study details</a>.
 </p>
 </li></ul>
 

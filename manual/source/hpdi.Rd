@@ -56,6 +56,14 @@ Known tied, truncated and disjoint test distributions returned the expected inte
 In D02 the default transformation grid split the middle 80 percent highest-density region of a three-mode ridge case; a finer grid recovered the three reference regions. See the \href{https://stonexsky.github.io/skyscapeR/manual/d02-bearing-propagation.html#d02-bearing-propagation}{D02 check in the technical manual}.
 }
 
+\section{Scientific checks}{
+
+\itemize{
+\item The six measurement families matched their analytic controls. Tests of disconnected highest-density regions recovered the expected endpoints. \href{https://stonexsky.github.io/skyscapeR/manual/d01-density-checks.html}{D01 study}.
+\item All 18 flat-horizon quantile comparisons met the 0.02-degree tolerance. Additional fixtures quantify errors on steep skylines and near a celestial pole. \href{https://stonexsky.github.io/skyscapeR/manual/d02-bearing-propagation.html}{D02 study}.
+}
+}
+
 \examples{
 xx <- seq(-6, 6, by=0.01)
 hpdi(data.frame(x=xx, y=stats::dnorm(xx)), mass=0.95)
@@ -73,11 +81,4 @@ Hyndman, R. J. (1996). Computing and Graphing Highest Density Regions. The Ameri
 }
 \seealso{
 \code{\link{az.pdf}}, \code{\link{dec.pdf}}, \code{\link{spd}}, \code{\link{plot.skyscapeR.pdf}}
-}
-
-\section{Scientific checks}{
-\itemize{
-\item The six measurement families matched their analytic controls. Tests of disconnected highest-density regions recovered the expected endpoints. \href{https://stonexsky.github.io/skyscapeR/manual/d01-density-checks.html}{D01 study}.
-\item All 18 flat-horizon quantile comparisons met the 0.02-degree tolerance. Additional fixtures quantify errors on steep skylines and near a celestial pole. \href{https://stonexsky.github.io/skyscapeR/manual/d02-bearing-propagation.html}{D02 study}.
-}
 }

@@ -8,14 +8,21 @@
 }
 \arguments{
 \item{x}{An object of class skyscapeR.pdf.}
+
 \item{subset}{An integer or logical index identifying the curves to retain.}
+
 \item{...}{Additional arguments accepted by the generic.}
 }
-\description{Select measurement curves and their corresponding metadata in the requested order.}
-\value{A skyscapeR.pdf object containing the selected curves.}
-
+\value{
+A skyscapeR.pdf object containing the selected curves.
+}
+\description{
+Select measurement curves and their corresponding metadata in the requested order.
+}
 \section{Scientific checks}{
+
 \itemize{
 \item The six measurement families matched their analytic controls. Tests of disconnected highest-density regions recovered the expected endpoints. \href{https://stonexsky.github.io/skyscapeR/manual/d01-density-checks.html}{D01 study}.
 }
 }
+

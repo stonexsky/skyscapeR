@@ -1,6 +1,7 @@
 ---
 title: "skyscapeR: from field measurements to skyscape analysis"
 author: "Fabio Silva"
+subtitle: "skyscapeR 2.0.0"
 output:
   rmarkdown::html_vignette:
     math_method: null

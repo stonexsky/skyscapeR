@@ -1,4 +1,4 @@
-# skyscapeR 2.0 (in development)
+# skyscapeR 2.0.0
 
 ## Migrating from 1.2 to 2.0
 

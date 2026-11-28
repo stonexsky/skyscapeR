@@ -221,10 +221,6 @@ cast shadows from other terrain.</p>
 <p>Fraction of illumination retained on slopes facing away from
 the light (0 to 1). Default 0.40. Use 1 for unshaded palette colours.</p>
 </td></tr>
-<tr><td><code id="createHor_+3A_contrast">contrast</code></td>
-<td>
-<p>Relief-light contrast (0 to 1), default 0.70, following the standalone renderer. It controls slope detail independently of ambient brightness. Ignored for directional lighting, which retains ambient + (1 - ambient) * illumination. Regenerate existing panoramas to apply new settings.</p>
-</td></tr>
 <tr><td><code id="createHor_+3A_haze">haze</code></td>
 <td>
 <p>Maximum fraction of distance haze (0 to 1). Default 0.65.
@@ -253,6 +249,10 @@ Set haze=0 and ambient=1 to inspect the colour mapping alone.</p>
 <tr><td><code id="createHor_+3A_progress">progress</code></td>
 <td>
 <p>Show a progress bar for each tracing stage. Default on in interactive verbose sessions.</p>
+</td></tr>
+<tr><td><code id="createHor_+3A_contrast">contrast</code></td>
+<td>
+<p>Relief-light contrast (0 to 1), default 0.70, following the standalone renderer. It controls slope detail independently of ambient brightness. Ignored for directional lighting, which retains ambient + (1 - ambient) * illumination. Regenerate existing panoramas to apply new settings.</p>
 </td></tr>
 </table>
 

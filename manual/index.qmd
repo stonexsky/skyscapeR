@@ -1,11 +1,38 @@
 # About this edition {.unnumbered}
 
-This manual describes **skyscapeR 2.0**, development build 2.0.9018. It explains how a measured bearing becomes an astronomical result, which assumptions enter the calculation and how closely the result agrees with independent evidence.
+This technical manual accompanies **skyscapeR 2.0.0**, an R package for investigating relationships between archaeological structures, landscapes and the sky. It documents the calculations used to reduce field observations, reconstruct horizons and celestial views, identify astronomical events and analyse patterns across sites. It also explains the assumptions, data sources and numerical choices that influence the results.
 
-## Finding a method
+The manual is intended for researchers using skyscapeR in their own analyses, readers evaluating published results and developers examining or extending the methods. Familiarity with basic R is helpful for following the examples. Individual chapters introduce the astronomical conventions and statistical concepts needed for their calculations.
 
-Use the [function index](function-index.qmd) for arguments, defaults and methodological notes. The [methods guide](contents-plan.qmd) groups calculations by research question. The [vignette guide](vignette-guide.qmd) follows the worked analysis from field observations to interpretation.
+## What the manual covers
 
-## Finding the evidence
+The methods follow several connected parts of a skyscape investigation.
 
-The [study register](study-register.qmd) distinguishes numerical checks, field comparisons and empirical calibration. For site horizons, start with [surveyed altitude residuals](h01-field-validation.qmd) and [matched skyline comparisons](h02-skyline-comparison.qmd). For visibility, see the [Milky Way and diffuse brightness model](sky-rendering.qmd) and [heliacal-rising dates](heliacal-rising.qmd). For statistical inference, see [uniform bearings](s01-uniform-orientation.qmd), [specified null models](s02-specified-models.qmd) and [Monte Carlo scores](s03-scoring-checks.qmd).
+- **Time and astronomical coordinates.** Calendars, historical epochs, time zones, reference frames, ephemerides, refraction and parallax establish the conventions used throughout an analysis.
+- **Field observations and landscape reconstruction.** Compass and theodolite reduction, surveyed skylines, digital elevation models, photographic calibration and reconstructed archaeological features connect measurements and terrain to an observing position. Panorama import, shading and export support inspection and interchange.
+- **Celestial targets and events.** Bearing-to-declination conversion, solar and lunar limits, candidate searches, skyline crossings, lunar events and stellar phases support investigations at modern and prehistoric epochs.
+- **Sky visualisation and visibility.** Sky sketches, planispheres, constellation figures, twilight, extinction, lunar light, stellar and cluster brightness, and the Milky Way model explain how the package constructs a view and evaluates selected visibility conditions.
+- **Measurement uncertainty and statistical inference.** Probability distributions, coordinate transformations, summed densities, highest-density intervals and simulations under random-orientation or specified null models support comparisons among sites. The chapters explain the interpretation of global and local significance.
+- **Verification and reproducibility.** Numerical tests, comparisons with independent calculations, field measurements and observed visibility dates document the evidence available for particular functions and parameter ranges.
+
+## How to use the manual
+
+Start with the [methods guide](contents-plan.qmd) to find a chapter by research question. Follow the [vignette guide](vignette-guide.qmd) for worked workflows connecting data input, a single-site investigation and analysis across several sites.
+
+For a particular function, use the [function index](function-index.qmd). Its entries connect the arguments and defaults to methodological explanations, related functions and relevant checks. The accompanying R help pages provide the callable interface, return values and examples.
+
+The methods chapters explain why a calculation takes its present form and which choices require attention. They can be read individually, with cross-links supplying the background needed to follow a calculation into another part of the package.
+
+## Interpreting the evidence
+
+The [study register](study-register.qmd) brings together numerical verification, comparisons with independent implementations, field validation and empirical calibration. Each study's inputs, assumptions and scope determine what its results establish. Consult the study alongside its methods chapter when deciding whether a reported accuracy or limitation applies to your own site, epoch or observing conditions.
+
+For terrain, begin with the [surveyed altitude comparisons](h01-field-validation.qmd) and [comparisons among skyline sources](h02-skyline-comparison.qmd). For sky visibility, consult the [sky-rendering methods](sky-rendering.qmd) and [observed heliacal-rising and last-visibility dates](heliacal-rising.qmd). For orientation tests, see the [random-orientation study](s01-uniform-orientation.qmd), [specified-model study](s02-specified-models.qmd) and [Monte Carlo scoring checks](s03-scoring-checks.qmd). Open questions and limitations are recorded with the relevant methods and studies.
+
+Archaeological interpretation also requires evidence about chronology, construction, use, landscape change and cultural context. A calculated target, reconstructed view or statistical result contributes to that assessment through the assumptions stated in the analysis.
+
+## Version and reproducibility
+
+This edition describes the 2.0.0 release candidate. The [README migration guide](https://github.com/stonexsky/skyscapeR/blob/development-2.0/README.md#migrating-from-skyscaper-12-to-20) explains the transition from version 1.2, including changes that require earlier results to be recalculated.
+
+For reproducibility, retain the package version, analysis scripts, original measurements, horizon or elevation data, ephemeris files and the settings used for dates, atmospheric conditions, uncertainty distributions and simulations. The study pages link to available results and reproduction materials, and the [function catalogue](function-methods.qmd) links to the package source accompanying this edition.

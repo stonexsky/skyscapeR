@@ -87,6 +87,15 @@ It does not identify ephemeris files, catalogue revisions or a development
 commit. Retain those and the analysis script separately for exact reproduction.
 }
 
+\section{Scientific checks}{
+
+\itemize{
+\item Four lunar standstill limits agreed with the monthly reference tables to within 0.019 degrees. The study also examines sampling of planetary extrema. \href{https://stonexsky.github.io/skyscapeR/manual/celestial-targets.html#a06-scientific}{A06 study}.
+\item The Sirius target screen recovered two disjoint intervals in the test band and a single contact at the annual maximum in 36 CE. \href{https://stonexsky.github.io/skyscapeR/manual/a08-target-ranges.html}{A08 study}.
+\item The field-to-sky replay recovered the Gacrux position between the Skorba West entrance edges, 2.41 degrees above the measured skyline at the illustrated instant. \href{https://stonexsky.github.io/skyscapeR/manual/w02-field-to-sky.html}{W02 study}.
+}
+}
+
 \examples{
 # Create an object with solar targets for epoch range 4001-2001 BC:
 tt <- skyObject('solar extremes', c("4001 BC", "2001 BC"))
@@ -107,12 +116,4 @@ plotBars(c(-24,12,24), unc=1, obj=groups)
 \seealso{
 \code{\link{plot.skyscapeR.horizon}}, \code{\link{plotBars}},
 \code{\link{plotAzimuth}}, \code{\link{jS}}, \code{\link{dS}}, \code{\link{eq}}, \code{\link{nmnLX}}, \code{\link{smnLX}}, \code{\link{nMjLX}}, \code{\link{sMjLX}}, \code{\link{obliquity}}, \code{\link{parallax.corr}}
-}
-
-\section{Scientific checks}{
-\itemize{
-\item Four lunar standstill limits agreed with the monthly reference tables to within 0.019 degrees. The study also examines sampling of planetary extrema. \href{https://stonexsky.github.io/skyscapeR/manual/celestial-targets.html#a06-scientific}{A06 study}.
-\item The Sirius target screen recovered two disjoint intervals in the test band and a single contact at the annual maximum in 36 CE. \href{https://stonexsky.github.io/skyscapeR/manual/a08-target-ranges.html}{A08 study}.
-\item The field-to-sky replay recovered the Gacrux position between the Skorba West entrance edges, 2.41 degrees above the measured skyline at the illustrated instant. \href{https://stonexsky.github.io/skyscapeR/manual/w02-field-to-sky.html}{W02 study}.
-}
 }

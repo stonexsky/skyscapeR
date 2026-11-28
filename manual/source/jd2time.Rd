@@ -58,6 +58,13 @@ the original Julian date or use a fixed offset for an unambiguous round trip.
 Build 2.0.9005 passed all 499 calendar, clock, era, angle and setting checks in A01. The largest discrepancy across 240 absolute Julian dates was 0.000021 seconds. See \href{https://stonexsky.github.io/skyscapeR/manual/a01-calendar-checks.html#a01-calendar-checks}{A01 validation in the technical manual}.
 }
 
+\section{Scientific checks}{
+
+\itemize{
+\item All 499 calendar, clock and angle checks passed. The largest error across 240 absolute Julian dates was 0.000021 seconds. \href{https://stonexsky.github.io/skyscapeR/manual/a01-calendar-checks.html}{A01 study}.
+}
+}
+
 \examples{
 jd <- time2jd("2019/12/31 23:30:00", "UTC")
 jd2time(jd, "UTC+02") # 2020/01/01 01:30:00
@@ -67,10 +74,4 @@ jd2time(jd, "UTC+02", calendar="J") # 0/01/01 01:30:00
 }
 \seealso{
 \code{\link{time2jd}}, \code{\link{timestring}}, \code{\link{skyscapeR.vars}}
-}
-
-\section{Scientific checks}{
-\itemize{
-\item All 499 calendar, clock and angle checks passed. The largest error across 240 absolute Julian dates was 0.000021 seconds. \href{https://stonexsky.github.io/skyscapeR/manual/a01-calendar-checks.html}{A01 study}.
-}
 }

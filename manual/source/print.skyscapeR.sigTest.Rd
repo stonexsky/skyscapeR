@@ -33,6 +33,14 @@ The tested public fits printed the stored global probability and local interval 
 W01 checked the reported wrapped interval endpoints and adjusted probabilities against a known fit. See the \href{https://stonexsky.github.io/skyscapeR/manual/w01-plot-geometry.html#w01-plot-geometry}{W01 check in the technical manual}.
 }
 
+\section{Scientific checks}{
+
+\itemize{
+\item The fixed uniform-null example returned a global probability of 0.4375 and an adjusted probability of 0.1875 for its cluster crossing north. \href{https://stonexsky.github.io/skyscapeR/manual/s03-scoring-checks.html}{S03 study}.
+\item All 192 drawing checks passed for the tested layouts, including seasonal markers, axis positions and identification labels. \href{https://stonexsky.github.io/skyscapeR/manual/w01-plot-geometry.html}{W01 study}.
+}
+}
+
 \examples{
 az <- az.pdf(az = c(85, 95, 112), unc = 3, verbose = FALSE)
 set.seed(42)
@@ -41,11 +49,4 @@ print(fit)
 }
 \seealso{
 \code{\link{randomTest}}, \code{\link{modelTest}}, \code{\link{plot.skyscapeR.sigTest}}
-}
-
-\section{Scientific checks}{
-\itemize{
-\item The fixed uniform-null example returned a global probability of 0.4375 and an adjusted probability of 0.1875 for its cluster crossing north. \href{https://stonexsky.github.io/skyscapeR/manual/s03-scoring-checks.html}{S03 study}.
-\item All 192 drawing checks passed for the tested layouts, including seasonal markers, axis positions and identification labels. \href{https://stonexsky.github.io/skyscapeR/manual/w01-plot-geometry.html}{W01 study}.
-}
 }

@@ -59,6 +59,14 @@ Calendar dates and clock components are validated before conversion.
 Build 2.0.9005 passed all 499 calendar, clock, era, angle and setting checks in A01. The largest discrepancy across 240 absolute Julian dates was 0.000021 seconds. See \href{https://stonexsky.github.io/skyscapeR/manual/a01-calendar-checks.html#a01-calendar-checks}{A01 validation in the technical manual}.
 }
 
+\section{Scientific checks}{
+
+\itemize{
+\item All 499 calendar, clock and angle checks passed. The largest error across 240 absolute Julian dates was 0.000021 seconds. \href{https://stonexsky.github.io/skyscapeR/manual/a01-calendar-checks.html}{A01 study}.
+\item A one-minute native sky step retained the publication extinction setting. External Stellarium capture requires a separate comparison. \href{https://stonexsky.github.io/skyscapeR/manual/sky-rendering.html#step-check}{V07 study}.
+}
+}
+
 \examples{
 time2jd("2000/01/01 12:00:00", "UTC") # 2451545
 # A positive offset crosses into the preceding UTC year:
@@ -71,11 +79,4 @@ time2jd("2007/03/15 12:00:00", "America/New_York")
 }
 \seealso{
 \code{\link{jd2time}}, \code{\link{timestring}}, \code{\link{BC.AD}}, \code{\link{skyscapeR.vars}}
-}
-
-\section{Scientific checks}{
-\itemize{
-\item All 499 calendar, clock and angle checks passed. The largest error across 240 absolute Julian dates was 0.000021 seconds. \href{https://stonexsky.github.io/skyscapeR/manual/a01-calendar-checks.html}{A01 study}.
-\item A one-minute native sky step retained the publication extinction setting. External Stellarium capture requires a separate comparison. \href{https://stonexsky.github.io/skyscapeR/manual/sky-rendering.html#step-check}{V07 study}.
-}
 }

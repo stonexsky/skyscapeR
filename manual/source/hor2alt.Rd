@@ -37,18 +37,8 @@ interpolation used inside coordtrans.
 In H07, lookup at each edge of a north-crossing panorama returned its measured altitude and lookup beyond either edge returned NA. See the \href{https://stonexsky.github.io/skyscapeR/manual/h07-panorama-coverage.html#h07-panorama-coverage}{H07 check in the technical manual}.
 }
 
-\examples{
-hor <- createHor(c(0,90,180,270,360), c(0,5,3,1,0),
-                 alt.unc=c(0.1,0.2,0.3,0.2,0.1), loc=c(40,-8,100))
-hor2alt(hor, 90)
-hor2alt(hor, 90, return.unc=TRUE)
-hor2alt(hor, c(90,180,270), return.unc=TRUE)
-}
-\seealso{
-\code{\link{createHor}}, \code{\link{downloadHWT}}
-}
-
 \section{Scientific checks}{
+
 \itemize{
 \item At 334 surveyed bearings, the median absolute skyline error was 0.036 degrees and 91.9 percent of predictions were within half a degree. \href{https://stonexsky.github.io/skyscapeR/manual/h01-field-validation.html}{H01 study}.
 \item On a level surface with 5 m radial sampling, geometric and effective-radius horizon dips agreed with the analytic values to within 0.000000009 degrees. \href{https://stonexsky.github.io/skyscapeR/manual/horizons.html#h03-scientific}{H03 study}.
@@ -58,4 +48,15 @@ hor2alt(hor, c(90,180,270), return.unc=TRUE)
 \item All 18 flat-horizon quantile comparisons met the 0.02-degree tolerance. Additional fixtures quantify errors on steep skylines and near a celestial pole. \href{https://stonexsky.github.io/skyscapeR/manual/d02-bearing-propagation.html}{D02 study}.
 \item The field-to-sky replay recovered the Gacrux position between the Skorba West entrance edges, 2.41 degrees above the measured skyline at the illustrated instant. \href{https://stonexsky.github.io/skyscapeR/manual/w02-field-to-sky.html}{W02 study}.
 }
+}
+
+\examples{
+hor <- createHor(c(0,90,180,270,360), c(0,5,3,1,0),
+                 alt.unc=c(0.1,0.2,0.3,0.2,0.1), loc=c(40,-8,100))
+hor2alt(hor, 90)
+hor2alt(hor, 90, return.unc=TRUE)
+hor2alt(hor, c(90,180,270), return.unc=TRUE)
+}
+\seealso{
+\code{\link{createHor}}, \code{\link{downloadHWT}}
 }

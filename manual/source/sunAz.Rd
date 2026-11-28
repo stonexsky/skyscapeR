@@ -52,6 +52,18 @@ Only the table returned with \code{alt = TRUE} carries this attribute;
 the default numeric output is unchanged.
 }
 
+\section{Scientific validation}{
+
+F01 examines magnetic and solar reductions against independent references. \href{https://stonexsky.github.io/skyscapeR/manual/field-reduction.html#f01-scientific}{F01 scientific validation}.
+}
+
+\section{Scientific checks}{
+
+\itemize{
+\item Three archived solar-sight pairs on one baseline gave bearing errors from -0.389 to +0.529 degrees against the Polaris reference. \href{https://stonexsky.github.io/skyscapeR/manual/field-reduction.html#f01-scientific}{F01 study}.
+}
+}
+
 \examples{
 if (requireNamespace("swephRdata", quietly = TRUE)) {
   sunAz(c(52,-3,100), '2017-10-04 12:32:14', 'Europe/London')
@@ -59,14 +71,4 @@ if (requireNamespace("swephRdata", quietly = TRUE)) {
 }
 \seealso{
 \code{\link{reduct.theodolite}}
-}
-
-\section{Scientific validation}{
-F01 examines magnetic and solar reductions against independent references. \href{https://stonexsky.github.io/skyscapeR/manual/field-reduction.html#f01-scientific}{F01 scientific validation}.
-}
-
-\section{Scientific checks}{
-\itemize{
-\item Three archived solar-sight pairs on one baseline gave bearing errors from -0.389 to +0.529 degrees against the Polaris reference. \href{https://stonexsky.github.io/skyscapeR/manual/field-reduction.html#f01-scientific}{F01 study}.
-}
 }

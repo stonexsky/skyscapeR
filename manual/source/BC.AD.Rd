@@ -27,6 +27,13 @@ instant.
 Build 2.0.9005 passed all 499 calendar, clock, era, angle and setting checks in A01. The largest discrepancy across 240 absolute Julian dates was 0.000021 seconds. See \href{https://stonexsky.github.io/skyscapeR/manual/a01-calendar-checks.html#a01-calendar-checks}{A01 validation in the technical manual}.
 }
 
+\section{Scientific checks}{
+
+\itemize{
+\item All 499 calendar, clock and angle checks passed. The largest error across 240 absolute Julian dates was 0.000021 seconds. \href{https://stonexsky.github.io/skyscapeR/manual/a01-calendar-checks.html}{A01 study}.
+}
+}
+
 \examples{
 BC.AD(100)
 BC.AD(0)
@@ -36,10 +43,4 @@ BC.AD(-100)
 }
 \seealso{
 \code{\link{time2jd}}, \code{\link{jd2time}}, \code{\link{timestring}}, \code{\link{long.date}}
-}
-
-\section{Scientific checks}{
-\itemize{
-\item All 499 calendar, clock and angle checks passed. The largest error across 240 absolute Julian dates was 0.000021 seconds. \href{https://stonexsky.github.io/skyscapeR/manual/a01-calendar-checks.html}{A01 study}.
-}
 }

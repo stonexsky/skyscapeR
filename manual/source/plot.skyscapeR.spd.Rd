@@ -63,16 +63,17 @@ object. Assess departures from a specified null using a significance test.
 In W01 the drawn line matched the stored coordinates and heights of the summed density. See the \href{https://stonexsky.github.io/skyscapeR/manual/w01-plot-geometry.html#w01-plot-geometry}{W01 check in the technical manual}.
 }
 
+\section{Scientific checks}{
+
+\itemize{
+\item All 192 drawing checks passed for the tested layouts, including seasonal markers, axis positions and identification labels. \href{https://stonexsky.github.io/skyscapeR/manual/w01-plot-geometry.html}{W01 study}.
+}
+}
+
 \examples{
 az <- az.pdf(az = c(85, 92), unc = 2, verbose = FALSE)
 plot(spd(az))
 }
 \seealso{
 \code{\link{spd}}, \code{\link{plot.skyscapeR.pdf}}
-}
-
-\section{Scientific checks}{
-\itemize{
-\item All 192 drawing checks passed for the tested layouts, including seasonal markers, axis positions and identification labels. \href{https://stonexsky.github.io/skyscapeR/manual/w01-plot-geometry.html}{W01 study}.
-}
 }

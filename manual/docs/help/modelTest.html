@@ -37,22 +37,6 @@ specific to each site.
 <td>
 <p>Empirical skyscapeR.pdf from <code>az.pdf</code>, <code>dec.pdf</code> or <code>coordtrans</code>. Its coordinate and the optional hor select the simulation path.</p>
 </td></tr>
-<tr><td><code id="modelTest_+3A_hor">hor</code></td>
-<td>
-<p>Optional shared skyscapeR.horizon or an ordered list matching the empirical observations. With azimuth inputs, selects a declination test using individual coordinate transformations. Omit for routes 1 and 2.</p>
-</td></tr>
-<tr><td><code id="modelTest_+3A_.transform.res">.transform.res</code></td>
-<td>
-<p>Internal declination transformation spacing, as .res in coordtrans. Default 0.1 degrees.</p>
-</td></tr>
-<tr><td><code id="modelTest_+3A_.prec">.prec</code></td>
-<td>
-<p>Azimuth integration spacing for route 3, as in coordtrans. Default 0.1 degrees.</p>
-</td></tr>
-<tr><td><code id="modelTest_+3A_.output.res">.output.res</code></td>
-<td>
-<p>Stored declination PDF spacing for route 3, as in coordtrans. Default 0.01 degrees.</p>
-</td></tr>
 <tr><td><code id="modelTest_+3A_model">model</code></td>
 <td>
 <p>One shared data frame or an ordered list with one table per observation. The first column contains candidate coordinates in degrees and the second contains nonnegative discrete sampling weights, with at least one positive weight. On equally spaced grids, density heights can serve as weights.</p>
@@ -88,6 +72,22 @@ specific to each site.
 <tr><td><code id="modelTest_+3A_verbose">verbose</code></td>
 <td>
 <p>Display simulation progress.</p>
+</td></tr>
+<tr><td><code id="modelTest_+3A_hor">hor</code></td>
+<td>
+<p>Optional shared skyscapeR.horizon or an ordered list matching the empirical observations. With azimuth inputs, selects a declination test using individual coordinate transformations. Omit for routes 1 and 2.</p>
+</td></tr>
+<tr><td><code id="modelTest_+3A_.transform.res">.transform.res</code></td>
+<td>
+<p>Internal declination transformation spacing, as .res in coordtrans. Default 0.1 degrees.</p>
+</td></tr>
+<tr><td><code id="modelTest_+3A_.prec">.prec</code></td>
+<td>
+<p>Azimuth integration spacing for route 3, as in coordtrans. Default 0.1 degrees.</p>
+</td></tr>
+<tr><td><code id="modelTest_+3A_.output.res">.output.res</code></td>
+<td>
+<p>Stored declination PDF spacing for route 3, as in coordtrans. Default 0.01 degrees.</p>
 </td></tr>
 </table>
 
@@ -241,8 +241,7 @@ See <code>randomTest</code> for study-design and Monte Carlo limitations.
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>
-d &lt;- dec.pdf(dec = c(-18, 12), unc = c(0.8, 1.4))
+<pre><code class='language-R'>d &lt;- dec.pdf(dec = c(-18, 12), unc = c(0.8, 1.4))
 m &lt;- list(data.frame(x = -20:-16, w = 1), data.frame(x = 10:14, w = 1))
 set.seed(42)
 fit &lt;- modelTest(d, m, nsims = 10, .res = 0.5,

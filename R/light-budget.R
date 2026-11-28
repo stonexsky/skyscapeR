@@ -288,6 +288,13 @@
 #' \item Across six independent diffuse-light fields the residuals had both signs. The Carina normalisation alone could not account for the spatial differences. \href{https://stonexsky.github.io/skyscapeR/manual/v04-diffuse-photometry.html}{V04 study}.
 #' \item With extinction of 0.2 magnitudes per airmass, transmission was 0.149 at 5 degrees and 0.832 at the zenith under the adopted law. \href{https://stonexsky.github.io/skyscapeR/manual/sky-rendering.html#extinction-check}{V05 study}.
 #' }
+#' @section Additional stellar visibility checks:
+#' \itemize{
+#' \item The detection criterion matched 27 of 45 observing sessions used in the development of the Schaefer model. Six separate Sirius first-morning predictions fell on the recorded sighting date or up to three days earlier. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#detections-and-unsuccessful-searches}{Study details}.
+#' \item A replay of 12 timed records included three principal Sirius sightings. Only Seattle 2003 crossed the natural-sketch contrast threshold within the tested time window. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#timed-sirius-sightings}{Study details}.
+#' \item Of 28 published Schaefer reference calculations, 20 agreed within one day. The high-latitude Izar discrepancy remained about five days after finer sampling. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#published-reference-calculations}{Study details}.
+#' \item Seasonal and dawn-sketch dates agreed within seven days in 76 of 80 comparisons. Five additional southern stars agreed within two days. This comparison measures agreement between models under the stated assumptions. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#comparison-with-a-dawn-sky-reconstruction}{Study details}.
+#' }
 skyRadiance <- function(sky,xrange=c(0,360),yrange=c(0,90),size=c(720,180)) {
   if (!inherits(sky,"skyscapeR.sketch") || is.null(sky$light.budget))
     stop("Supply a current natural sketch from sketchSky().")

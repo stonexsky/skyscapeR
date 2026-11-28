@@ -25,15 +25,16 @@ Era labels are case-insensitive and follow a positive whole year.
 Build 2.0.9005 passed all 499 calendar, clock, era, angle and setting checks in A01. The largest discrepancy across 240 absolute Julian dates was 0.000021 seconds. See \href{https://stonexsky.github.io/skyscapeR/manual/a01-calendar-checks.html#a01-calendar-checks}{A01 validation in the technical manual}.
 }
 
+\section{Scientific checks}{
+
+\itemize{
+\item All 499 calendar, clock and angle checks passed. The largest error across 240 absolute Julian dates was 0.000021 seconds. \href{https://stonexsky.github.io/skyscapeR/manual/a01-calendar-checks.html}{A01 study}.
+}
+}
+
 \examples{
 astroYear(c("3700 BC", "1 BCE", "1 AD", "2026 CE"))
 }
 \seealso{
 \code{\link{BC.AD}}, \code{\link{timestring}}
-}
-
-\section{Scientific checks}{
-\itemize{
-\item All 499 calendar, clock and angle checks passed. The largest error across 240 absolute Julian dates was 0.000021 seconds. \href{https://stonexsky.github.io/skyscapeR/manual/a01-calendar-checks.html}{A01 study}.
-}
 }

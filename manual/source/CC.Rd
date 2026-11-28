@@ -152,6 +152,18 @@ It does not identify ephemeris files, catalogue revisions or a development
 commit. Retain those and the analysis script separately for exact reproduction.
 }
 
+\section{Scientific validation}{
+
+A07 examines independent crossover selection and sensitivity to the illumination cutoff. \href{https://stonexsky.github.io/skyscapeR/manual/lunar-crossovers.html#a07-scientific}{A07 scientific validation}.
+}
+
+\section{Scientific checks}{
+
+\itemize{
+\item Independent selection agreed in 31 of 32 lunar event cases. At the equator in autumn 1913 the two illumination estimates straddled the EFM cutoff. \href{https://stonexsky.github.io/skyscapeR/manual/lunar-crossovers.html#a07-scientific}{A07 study}.
+}
+}
+
 \examples{
 if (requireNamespace("swephRdata", quietly = TRUE)) {
   CC(year=2026, loc=c(40, 0, 400), timezone="UTC")
@@ -174,14 +186,4 @@ African Skies 5, 15--23. The authors' online version defines dalt and arcl:
 \seealso{
 \code{\link{EFM}}, \code{\link{moonphase}},
   \code{\link{riseset}}, \code{\link{body.position}}, \code{\link{createHor}}
-}
-
-\section{Scientific validation}{
-A07 examines independent crossover selection and sensitivity to the illumination cutoff. \href{https://stonexsky.github.io/skyscapeR/manual/lunar-crossovers.html#a07-scientific}{A07 scientific validation}.
-}
-
-\section{Scientific checks}{
-\itemize{
-\item Independent selection agreed in 31 of 32 lunar event cases. At the equator in autumn 1913 the two illumination estimates straddled the EFM cutoff. \href{https://stonexsky.github.io/skyscapeR/manual/lunar-crossovers.html#a07-scientific}{A07 study}.
-}
 }

@@ -149,8 +149,6 @@ cast shadows from other terrain.}
 \item{ambient}{Fraction of illumination retained on slopes facing away from
 the light (0 to 1). Default 0.40. Use 1 for unshaded palette colours.}
 
-\item{contrast}{Relief-light contrast (0 to 1), default 0.70, following the standalone renderer. It controls slope detail independently of ambient brightness. Ignored for directional lighting, which retains ambient + (1 - ambient) * illumination. Regenerate existing panoramas to apply new settings.}
-
 \item{haze}{Maximum fraction of distance haze (0 to 1). Default 0.65.
 Set haze=0 and ambient=1 to inspect the colour mapping alone.}
 
@@ -165,6 +163,8 @@ Set haze=0 and ambient=1 to inspect the colour mapping alone.}
 \item{verbose}{Announce the DEM radius, sampling and rendering stages.}
 
 \item{progress}{Show a progress bar for each tracing stage. Default on in interactive verbose sessions.}
+
+\item{contrast}{Relief-light contrast (0 to 1), default 0.70, following the standalone renderer. It controls slope detail independently of ambient brightness. Ignored for directional lighting, which retains ambient + (1 - ambient) * illumination. Regenerate existing panoramas to apply new settings.}
 }
 \value{
 A skyscapeR.horizon list with metadata (site name and georeference) and a data frame named data. Its az, alt and alt.unc columns contain azimuth, horizon altitude and altitude uncertainty, all in degrees.
@@ -256,6 +256,23 @@ feature objects, returned horizon and external PNG. Rebuilding from the same
 source is distinct from merely replotting the saved horizon.
 }
 
+\section{Scientific validation}{
+
+H03 examines DEM sampling against an analytic ridge and a level spherical surface. \href{https://stonexsky.github.io/skyscapeR/manual/horizons.html#h03-scientific}{H03 scientific validation}.
+}
+
+\section{Scientific checks}{
+
+\itemize{
+\item At 334 surveyed bearings, the median absolute skyline error was 0.036 degrees and 91.9 percent of predictions were within half a degree. \href{https://stonexsky.github.io/skyscapeR/manual/h01-field-validation.html}{H01 study}.
+\item On matched 1 m terrain at two English sites, the mean absolute skyline difference from Horizon was 0.004 degrees. Agreement with surveyed bearings varied by site. \href{https://stonexsky.github.io/skyscapeR/manual/h02-skyline-comparison.html}{H02 study}.
+\item On a level surface with 5 m radial sampling, geometric and effective-radius horizon dips agreed with the analytic values to within 0.000000009 degrees. \href{https://stonexsky.github.io/skyscapeR/manual/horizons.html#h03-scientific}{H03 study}.
+\item Across 32 synthetic wall panoramas, the largest numerical skyline discrepancy was 0.0261 degrees. Pixel width affected the displayed width of the opening. \href{https://stonexsky.github.io/skyscapeR/manual/h04-feature-resolution.html}{H04 study}.
+\item At eight withheld landmarks in a tilted synthetic panorama, both bearing and skyline altitude were recovered to within one image pixel. \href{https://stonexsky.github.io/skyscapeR/manual/photographic-horizons.html#h05-scientific}{H05 study}.
+\item The field-to-sky replay recovered the Gacrux position between the Skorba West entrance edges, 2.41 degrees above the measured skyline at the illustrated instant. \href{https://stonexsky.github.io/skyscapeR/manual/w02-field-to-sky.html}{W02 study}.
+}
+}
+
 \examples{
 \dontrun{
 observer <- terra::vect("observer.gpkg") # one point with a CRS
@@ -282,19 +299,4 @@ Patat, F. (2011). Horizon synthesis for archaeo-astronomical purposes. Astronomi
 \code{\link{importPeakFinder}}, \code{\link{plot.skyscapeR.horizon}}
 
 \code{\link{createHWT}}, \code{\link{downloadHWT}}
-}
-
-\section{Scientific validation}{
-H03 examines DEM sampling against an analytic ridge and a level spherical surface. \href{https://stonexsky.github.io/skyscapeR/manual/horizons.html#h03-scientific}{H03 scientific validation}.
-}
-
-\section{Scientific checks}{
-\itemize{
-\item At 334 surveyed bearings, the median absolute skyline error was 0.036 degrees and 91.9 percent of predictions were within half a degree. \href{https://stonexsky.github.io/skyscapeR/manual/h01-field-validation.html}{H01 study}.
-\item On matched 1 m terrain at two English sites, the mean absolute skyline difference from Horizon was 0.004 degrees. Agreement with surveyed bearings varied by site. \href{https://stonexsky.github.io/skyscapeR/manual/h02-skyline-comparison.html}{H02 study}.
-\item On a level surface with 5 m radial sampling, geometric and effective-radius horizon dips agreed with the analytic values to within 0.000000009 degrees. \href{https://stonexsky.github.io/skyscapeR/manual/horizons.html#h03-scientific}{H03 study}.
-\item Across 32 synthetic wall panoramas, the largest numerical skyline discrepancy was 0.0261 degrees. Pixel width affected the displayed width of the opening. \href{https://stonexsky.github.io/skyscapeR/manual/h04-feature-resolution.html}{H04 study}.
-\item At eight withheld landmarks in a tilted synthetic panorama, both bearing and skyline altitude were recovered to within one image pixel. \href{https://stonexsky.github.io/skyscapeR/manual/photographic-horizons.html#h05-scientific}{H05 study}.
-\item The field-to-sky replay recovered the Gacrux position between the Skorba West entrance edges, 2.41 degrees above the measured skyline at the illustrated instant. \href{https://stonexsky.github.io/skyscapeR/manual/w02-field-to-sky.html}{W02 study}.
-}
 }

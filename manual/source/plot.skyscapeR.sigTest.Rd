@@ -54,8 +54,6 @@ Locate the orientations at which the observed summed density departs from the si
 comparison envelope. New tests use an envelope pooled from the observation and simulations.
 }
 \details{
-The x axis uses more closely spaced labelled angular ticks and shorter unlabelled subdivisions. Tick spacing adapts to the displayed range and physical plot width, including when the local significance panel is shown.
-
 The observed curve and envelope use the azimuth or declination grid stored in the test
 result. The two-tailed display shades between its lower and upper pointwise bounds; the
 one-tailed display shades up to the upper bound from zero. Optional annotations show the
@@ -64,12 +62,21 @@ labelled by p-value symbols. The observed and envelope curves jointly set the vi
 simulations. New local values use maximum-cluster adjustment under the complete null;
 cluster endpoints remain descriptive, not confidence limits. Legacy fits retain their
 original unadjusted values. Interpret local regions alongside the whole-curve test.
+The x axis uses more closely spaced labelled angular ticks and shorter unlabelled subdivisions. Tick spacing adapts to the displayed range and physical plot width, including when the local significance panel is shown.
 }
 \section{Validation}{
 
 The tested public fits plotted the stored local interval midpoints and significance symbols. A wrapped interval has start greater than end. A plot spanning the full turn displays its two visible segments with the same adjusted probability. See \href{https://stonexsky.github.io/skyscapeR/manual/s03-scoring-checks.html#s03-scoring-checks}{S03 validation in the technical manual}.
 
 W01 checked clipped local intervals, the pointwise envelope and the global probability label against the stored fit. See the \href{https://stonexsky.github.io/skyscapeR/manual/w01-plot-geometry.html#w01-plot-geometry}{W01 check in the technical manual}.
+}
+
+\section{Scientific checks}{
+
+\itemize{
+\item The fixed uniform-null example returned a global probability of 0.4375 and an adjusted probability of 0.1875 for its cluster crossing north. \href{https://stonexsky.github.io/skyscapeR/manual/s03-scoring-checks.html}{S03 study}.
+\item All 192 drawing checks passed for the tested layouts, including seasonal markers, axis positions and identification labels. \href{https://stonexsky.github.io/skyscapeR/manual/w01-plot-geometry.html}{W01 study}.
+}
 }
 
 \examples{
@@ -80,11 +87,4 @@ plot(fit)
 }
 \seealso{
 \code{\link{randomTest}}, \code{\link{modelTest}}, \code{\link{print.skyscapeR.sigTest}}
-}
-
-\section{Scientific checks}{
-\itemize{
-\item The fixed uniform-null example returned a global probability of 0.4375 and an adjusted probability of 0.1875 for its cluster crossing north. \href{https://stonexsky.github.io/skyscapeR/manual/s03-scoring-checks.html}{S03 study}.
-\item All 192 drawing checks passed for the tested layouts, including seasonal markers, axis positions and identification labels. \href{https://stonexsky.github.io/skyscapeR/manual/w01-plot-geometry.html}{W01 study}.
-}
 }

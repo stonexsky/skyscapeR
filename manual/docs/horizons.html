@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.8.26">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -94,7 +94,7 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-cc23d32240cbaf34ab1f66774c52bb80.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -1298,36 +1298,36 @@ bearings around a site, or predict the horizon and visible terrain from a DEM.
 <td><p>Fraction of illumination retained on slopes facing away from the light (0 to 1). Default 0.40. Use 1 for unshaded palette colours.</p></td>
 </tr>
 <tr class="even">
-<td><code id="createHor_+3A_contrast">contrast</code></td>
-<td><p>Relief-light contrast (0 to 1), default 0.70, following the standalone renderer. It controls slope detail independently of ambient brightness. Ignored for directional lighting, which retains ambient + (1 - ambient) * illumination. Regenerate existing panoramas to apply new settings.</p></td>
-</tr>
-<tr class="odd">
 <td><code id="createHor_+3A_haze">haze</code></td>
 <td><p>Maximum fraction of distance haze (0 to 1). Default 0.65. Set haze=0 and ambient=1 to inspect the colour mapping alone.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code id="createHor_+3A_image.dir">image.dir</code></td>
 <td><p>Directory for the DEM PNG. Defaults to the working directory. Site names form the filename; different images with the same name receive a checksum suffix.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code id="createHor_+3A_attribution">attribution</code></td>
 <td><p>Credit for the DEM, included in plots and exports. The generic default credit is omitted from plots.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code id="createHor_+3A_license">license</code></td>
 <td><p>Source licence or terms for the DEM, included in exports.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code id="createHor_+3A_ncores">ncores</code></td>
 <td><p>Maximum DEM tracing workers. Defaults to half the available logical cores, rounded down with a minimum of one. The startup message reports used and available cores. Workers share file-backed DEM data and process separate bearings.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code id="createHor_+3A_verbose">verbose</code></td>
 <td><p>Announce the DEM radius, sampling and rendering stages.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code id="createHor_+3A_progress">progress</code></td>
 <td><p>Show a progress bar for each tracing stage. Default on in interactive verbose sessions.</p></td>
+</tr>
+<tr class="odd">
+<td><code id="createHor_+3A_contrast">contrast</code></td>
+<td><p>Relief-light contrast (0 to 1), default 0.70, following the standalone renderer. It controls slope detail independently of ambient brightness. Ignored for directional lighting, which retains ambient + (1 - ambient) * illumination. Regenerate existing panoramas to apply new settings.</p></td>
 </tr>
 </tbody>
 </table>
