@@ -14,7 +14,7 @@ Version 2.0.0 is available on CRAN. If you have existing results, start with the
 
 ## Install the CRAN version
 
-In R 4.1 or later, install the 2.0 development branch:
+In R 4.1 or later, install the CRAN branch:
 
 ```r
 install.packages("skyscapeR")
