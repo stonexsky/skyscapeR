@@ -10,15 +10,14 @@ skyscapeR is an R package for studying the orientations of archaeological struct
 
 The [worked vignette](https://stonexsky.github.io/skyscapeR/) follows a field survey from raw readings to interpretation. The [technical manual](https://stonexsky.github.io/skyscapeR/manual/) documents the methods and validation studies.
 
-Version 2.0.0 is being prepared for CRAN submission and is available for testing on GitHub. If you have existing results, start with the [migration guide](#migrating-from-skyscaper-12-to-20). [Report a reproducible issue](https://github.com/stonexsky/skyscapeR/issues).
+Version 2.0.0 is available on CRAN. If you have existing results, start with the [migration guide](#migrating-from-skyscaper-12-to-20). [Report a reproducible issue](https://github.com/stonexsky/skyscapeR/issues).
 
-## Install the development version
+## Install the CRAN version
 
 In R 4.1 or later, install the 2.0 development branch:
 
 ```r
-install.packages("remotes")
-remotes::install_github("stonexsky/skyscapeR", ref = "development-2.0")
+install.packages("skyscapeR")
 ```
 
 For stellar positions, solar sights and other ephemeris calculations, install the Swiss Ephemeris data once and restart R. Alternatively, set `SE_EPHE_PATH` to your existing ephemeris directory before loading the package. The files must cover your epoch.
