@@ -1,0 +1,16 @@
+# H07 · Coverage of partial photographic skylines {#h07-panorama-coverage}
+
+A photograph covering 330° through north to 30° supplies no horizon altitude at 180°. Coverage is checked before transforming positive density or searching for events.
+
+| Operation | Verified behaviour |
+|:---|:---|
+| `hor2alt()` | Both edges and bearings inside the photographed arc return finite values. Outside bearings return missing values. |
+| `coordtrans()` | Inside and north-wrapping densities agree with the complete level skyline. Positive density crossing an edge, or lying wholly outside, raises an error. Zero SPD tails outside coverage were accepted in the tested case. |
+| `riseset()`, `star.phases()`, `spatial.equinox()` | Full-sky searches reject a partial photograph. The corresponding full-profile controls run successfully. |
+| `exportHor()` | Partial photographs are rejected for both textured and numerical landscape export. Both modes accept the full photograph. |
+
+All 33 assertions passed. The results concern the recorded azimuth sector of an imported panorama. They do not calibrate the photograph's angular accuracy. [Download H07 fixtures, scripts and results](archives/H07.zip).
+
+**Function entries**
+
+[`importPanorama()`](fn-importpanorama.qmd), [`hor2alt()`](fn-hor2alt.qmd), [`coordtrans()`](fn-coordtrans.qmd), [`riseset()`](fn-riseset.qmd), [`star.phases()`](fn-star-phases.qmd), [`spatial.equinox()`](fn-spatial-equinox.qmd), [`exportHor()`](fn-exporthor.qmd).

@@ -2,15 +2,15 @@
 % Please edit documentation in R/mechanics.R
 \name{body.position}
 \alias{body.position}
-\title{Computes position of Solar System bodies in equatorial coordinates}
+\title{Find the equatorial and horizontal position of a celestial body}
 \usage{
 body.position(
-  obj = "sun",
   time,
+  obj = "sun",
+  loc = NULL,
   timezone,
   calendar,
   dec,
-  loc = NULL,
   refraction,
   atm,
   temp,
@@ -18,47 +18,105 @@ body.position(
 )
 }
 \arguments{
-\item{obj}{(Optional) String containing name of the solar system body of interest. Can be
-any of the planets (inc. Pluto), the Moon, the Sun or the Ecliptic. Defaults to 'sun'.}
-
 \item{time}{Either a string containing the date and time in the format "YYYY/MM/DD HH:MM:SS"
 (see \code{\link{timestring}}), or a numeric containing the julian date (see \code{\link{time2jd}}).}
 
-\item{timezone}{(Optional) Timezone of input either as a known acronym (e.g. "GMT", "CET") or
-a string with continent followed by country capital (e.g. "Europe/London"). See
-\link{timezones} for details. Only needed if \emph{time} is a string. #' If not given the value set
-by \code{\link{skyscapeR.vars}} will be used instead.}
+\item{obj}{String containing name of the solar system body of interest. Can be
+any of the planets (inc. Pluto), the Moon, the Sun or the Ecliptic. Defaults to 'sun'.}
 
-\item{calendar}{(Optional) Calendar used in parameter \emph{time}. G for gregorian and J for julian.
-Only needed if \emph{time} is a string. If not given the value set by \code{\link{skyscapeR.vars}} will be used instead.}
+\item{loc}{Observer location: a numeric vector containing latitude and
+longitude in degrees and elevation in metres, in that order, or a
+\emph{skyscapeR.horizon} object whose metadata supplies those coordinates.
+Required for topocentric coordinates and for horizontal output in either
+frame. With no location, only geocentric equatorial coordinates are returned.}
 
-\item{dec}{(Optional) Output declination: \emph{geo} for the geocentric, or \emph{topo} for the topocentric
+\item{timezone}{Timezone for civil timestamps. Use UTC or a fixed offset for dates before 1900. See \code{\link{time2jd}} for named zones and offsets.}
+
+\item{calendar}{Calendar for civil dates. Use \code{"G"} for Gregorian or \code{"J"} for Julian.}
+
+\item{dec}{Output declination: \emph{geo} for the geocentric, or \emph{topo} for the topocentric
 frame of reference. If not given the value set by \code{\link{skyscapeR.vars}} will be used instead.}
 
-\item{loc}{(Optional) Location, only needed if output is in topocentric declination.}
+\item{refraction}{Logical. Apply atmospheric refraction. Defaults to the session setting in \code{\link{skyscapeR.vars}}.}
 
-\item{refraction}{(Optional) Whether atmospheric refraction is to be taken into account.
-If not given the value set by \code{\link{skyscapeR.vars}} will be used instead.}
+\item{atm}{Atmospheric pressure in mbar. Defaults to the session setting in \code{\link{skyscapeR.vars}}.}
 
-\item{atm}{(Optional) Atmospheric pressure for refraction calculation.
-If not given the value set by \code{\link{skyscapeR.vars}} will be used instead.}
+\item{temp}{Air temperature in degrees Celsius. Defaults to the session setting in \code{\link{skyscapeR.vars}}.}
 
-\item{temp}{(Optional) Atmospheric temperature for refraction calculation.
-If not given the value set by \code{\link{skyscapeR.vars}} will be used instead.}
-
-\item{verbose}{(Optional) Boolean to control whether or not to display text. Default is TRUE.}
+\item{verbose}{Logical. Display progress or informational messages. Default \code{TRUE}.}
+}
+\value{
+A list containing an \code{equatorial} data frame with columns
+\code{RA} and \code{Dec}, in degrees. When \code{loc} is supplied, the list
+also contains a \code{horizontal} data frame with columns \code{az} and
+\code{alt}, in degrees. Each data frame has one row per input time.
 }
 \description{
-This function calculates the geocentric or topocentric declination and right ascension of solar
- system bodies at a given time. It is a wrapper for function
- \code{\link[swephR]{swe_calc_ut}} of package \emph{swephR}.
+Locate a Solar System body in equatorial coordinates at a specified instant, or
+determine where it appears in the observer's sky.
 }
-\examples{
-# Position of the sun at noon GMT on Christmas day 2018:
-body.position('sun', '2018/12/25 12:00:00', timezone='GMT')
+\details{
+An alignment comparison needs an epoch, a reference frame and, for a local sightline, a
+site. Character times are converted to UT Julian dates using the selected calendar and
+timezone; numeric times are already UT Julian dates. Swiss Ephemeris supplies right
+ascension and declination. Without a site the function uses the geocentric frame. With a
+site it can use a topocentric position and convert to local azimuth and altitude. A
+vector of times is evaluated one instant at a time and returned in input order.
 
-# Declination of the moon at same time
-body.position('moon', '2018/12/25 12:00:00', timezone='GMT')$equatorial$Dec
+Only the horizon object's location is used; its altitude profile is not used
+to determine whether the body is visible above the terrain. With a location,
+horizontal altitude is apparent when refraction is TRUE and geometric when
+FALSE. Azimuth is measured clockwise from north.
+
+The Swiss Ephemeris manual documents planetary coordinates and reference frames.
+
+Astronomical positions require Swiss Ephemeris files covering the epoch. We
+recommend installing \pkg{swephRdata}; see \code{\link{skyscapeR-package}} for setup.
+}
+\section{Validation}{
+
+In A02, file-backed geocentric directions for ten bodies agreed with their matching JPL parent to within 0.0065 arcseconds across 1,080 comparisons. At the sampled prehistoric epochs the public topocentric convention differed from JPL Horizons by up to 0.70 degrees in local sky direction at a specified instant. See the \href{https://stonexsky.github.io/skyscapeR/manual/a02-ephemeris.html#a02-ephemeris-accuracy}{A02 study in the skyscapeR technical manual}.
+}
+
+\section{Provenance}{
+
+Structured results carry a \code{provenance} attribute. Read it with
+\code{attr(result, "provenance")}; its \code{packages} entry records the loaded
+skyscapeR and swephR versions, with NA when a namespace version is unavailable.
+This attribute adds no list entries or table columns. Ordinary subsetting or
+transformations may discard attributes; save the original result for reference.
+It does not identify ephemeris files, catalogue revisions or a development
+commit. Retain those and the analysis script separately for exact reproduction.
+}
+
+\section{Scientific checks}{
+
+\itemize{
+\item Across 1,080 geocentric positions, the largest separation from the matching JPL parent was 0.0065 arcseconds. Across 177 lunar skyline crossings the median default bearing difference was 0.059 degrees. \href{https://stonexsky.github.io/skyscapeR/manual/a02-ephemeris.html}{A02 study}.
+\item For six stars compared with independently propagated catalogue directions, the largest separation was 0.0165 degrees, for Sirius in 3500 BCE. \href{https://stonexsky.github.io/skyscapeR/manual/a03-stellar-positions.html}{A03 study}.
+\item The zero-declination track crossed a level skyline at 90 and 270 degrees at 50 degrees north. The study also checks irregular skylines and JPL crossings. \href{https://stonexsky.github.io/skyscapeR/manual/a04-stellar-crossings.html}{A04 study}.
+\item Four lunar standstill limits agreed with the monthly reference tables to within 0.019 degrees. The study also examines sampling of planetary extrema. \href{https://stonexsky.github.io/skyscapeR/manual/celestial-targets.html#a06-scientific}{A06 study}.
+\item Independent selection agreed in 31 of 32 lunar event cases. At the equator in autumn 1913 the two illumination estimates straddled the EFM cutoff. \href{https://stonexsky.github.io/skyscapeR/manual/lunar-crossovers.html#a07-scientific}{A07 study}.
+\item Twilight brightness had a mean absolute residual of 0.481 magnitudes against 22 held-out measurements. This benchmark covers twilight only. \href{https://stonexsky.github.io/skyscapeR/manual/sky-rendering.html#twilight-check}{V03 study}.
+}
+}
+
+\examples{
+if (requireNamespace("swephRdata", quietly = TRUE)) {
+  # Position of the sun at noon GMT on Christmas day 2018:
+  body.position(obj='sun', time='2018/12/25 12:00:00', timezone='GMT')
+  
+  # Declination of the moon at same time
+  body.position(obj='moon', time='2018/12/25 12:00:00', timezone='GMT')$equatorial$Dec
+  
+  # Geometric position using a horizon object's observer location:
+  hor <- createHor(az=c(0,360), alt=c(2,2), loc=c(51.5,-0.1,25))
+  body.position(obj='sun', time='2018/12/25 12:00:00', timezone='UTC',
+  loc=hor, refraction=FALSE)$horizontal
+}
+}
+\references{
+Astrodienst. Swiss Ephemeris programmer's manual. \url{https://www.astro.com/swisseph/swephprg.htm}.
 }
 \seealso{
 \code{\link[swephR]{swe_calc_ut}}, \code{\link{timestring}}, \code{\link{time2jd}}

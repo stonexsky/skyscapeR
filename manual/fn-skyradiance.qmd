@@ -1,0 +1,11 @@
+# `skyRadiance()` {#fn-skyradiance}
+
+[Scientific results for this function](help/skyRadiance.html#scientific-checks).
+
+[Observational accuracy and validation](heliacal-rising.qmd#v01-observations).
+
+[Function index](function-index.html#idx-skyradiance)
+
+{{< include source/skyradiance-help.qmd >}}
+
+**Implementation.** `R/light-budget.R`. [Full function help](help/skyRadiance.html) · [Sky reconstruction](sky-rendering.html#sec-sketch) · [Sky brightness and visualisation outline](contents-plan.html#plan-light) · [Display styles, capture and stepping time](sky-rendering.html#sky-step-capture)

@@ -2,93 +2,139 @@
 % Please edit documentation in R/stars.R
 \name{star.phases}
 \alias{star.phases}
-\title{Calculate the seasons and phase type of a star}
+\title{Model seasonal changes in stellar visibility}
 \usage{
 star.phases(
   star,
   year,
   loc,
   alt.hor = 0,
-  k = 0.2,
-  limit = 6,
   alt.rs = 10,
-  res = 1/24/6,
+  solar.alt = NULL,
+  k = skyscapeR.vars()$k,
+  limit = 6,
   refraction,
   atm,
-  temp
+  temp,
+  res = 1/24/6,
+  method = c("schaefer", "purrington")
 )
 }
 \arguments{
 \item{star}{Either the star name or a \emph{skyscapeR.star} object.}
 
-\item{year}{The year of interest.}
+\item{year}{The year of interest. Historical labels such as \code{"3700 BC"} are accepted by \code{\link{astroYear}}.}
 
-\item{loc}{Location, either a \emph{skyscapeR.object} or a vector
-containing the latitude and longitude of location, in this order.}
+\item{loc}{Location, either a \emph{skyscapeR.horizon} or a vector
+containing the latitude, longitude and elevation of location, in this order.}
 
-\item{alt.hor}{(Optional) The altitude of the horizon to consider.
+\item{alt.hor}{The altitude of the horizon to consider.
 Defaults to zero degrees.}
 
-\item{k}{(Optional) Extinction coefficient (see Schaefer 1989).
-Defaults to 0.2, corresponding to a poor night on mountain top
-or best night at a dry sea level site.}
-
-\item{limit}{(Optional) The maximum magnitude of a star that can be
-visible with the naked eye. Defaults to 6.}
-
-\item{alt.rs}{(Optional) The maximum altitude of a star's first or last
+\item{alt.rs}{The maximum altitude of a star's first or last
 visibility for it to still be considered to be as rising or setting.
 Defaults to ten degrees.}
 
-\item{res}{(Optional) Resolution of calculation. The smaller this
-figure the slower the computation. Defaults to 1/24/6, i.e. every 10 minutes.}
+\item{solar.alt}{Solar altitude threshold in degrees. NULL uses
+-6 for a horizon, or alt.hor - 6 for coordinate input.}
 
-\item{refraction}{(Optional) Whether atmospheric refraction is to be taken into account.
-If not given the value set by \code{\link{skyscapeR.vars}} will be used instead.}
+\item{k}{Visual extinction in magnitudes per airmass (Schaefer 1986, p. S33). The package adopts 0.2 as a clear-sky baseline. Extinction varies with site and atmospheric conditions (Schaefer 1986, 1993). Defaults to the session value from skyscapeR.vars().}
 
-\item{atm}{(Optional) Atmospheric pressure for refraction calculation.
-If not given the value set by \code{\link{skyscapeR.vars}} will be used instead.}
+\item{limit}{The maximum magnitude of a star that can be
+visible with the naked eye. Defaults to 6.}
 
-\item{temp}{(Optional) Atmospheric temperature for refraction calculation.
-If not given the value set by \code{\link{skyscapeR.vars}} will be used instead.}
+\item{refraction}{Logical. Apply atmospheric refraction. Defaults to the session setting in \code{\link{skyscapeR.vars}}.}
+
+\item{atm}{Atmospheric pressure in mbar. Defaults to the session setting in \code{\link{skyscapeR.vars}}.}
+
+\item{temp}{Air temperature in degrees Celsius. Defaults to the session setting in \code{\link{skyscapeR.vars}}.}
+
+\item{res}{Spacing of solar altitude samples in days, greater than zero and at
+most one. Default 1/144 day (ten minutes). Terrain crossings are refined separately.}
+
+\item{method}{Visibility model for first morning and last evening. Defaults to Schaefer. Select "purrington" for the passage-transition rule.}
+}
+\value{
+A skyscapeR.starphases object. The data and seasons tables describe the passage classification. In metadata, events records the event, schematic day, solar.longitude, local date.julian, method and numeric model.day. Use date.julian with \code{\link{riseset}} and calendar = "J" to locate a crossing. In Schaefer mode visibility.calendar contains morning and evening flags for each local date in the requested Gregorian astronomical year. local.jd is the Julian day number at 00:00 UT for that date label. The horizon.status field describes clearance from the supplied skyline.
 }
 \description{
-This function calculates the seasons (Rising, Setting, etc.)
-and phase types (Arising and Lying Hidden, Curtailed Passage) of a
-star for a given location and epoch. This functions uses the
-\emph{arcus visionis} approximation of Purrington (1988) and
-the atmospheric extinction approximation of Schaefer (1989). For
-the nomenclature used, and description of star phase types, see Brady (2015).
+Estimate seasonal opportunities for naked-eye stellar visibility.
 }
+\details{
+The default uses Schaefer's directional twilight brightness and Hecht's naked-eye point-source threshold for heliacal rising (first morning visibility) and acronycal setting (last evening visibility). On each local mean-solar date the calculation searches the terrain-clear rising branch before noon and descending branch after noon, with the Sun below the astronomical horizon. A transition marks the first qualifying morning following an unsuccessful morning, or the last qualifying evening preceding an unsuccessful evening. Solar altitude, stellar zenith distance and the difference in azimuth determine the twilight background. The limiting magnitude sets the dark zenith reference. Rozenberg airmass and the extinction coefficient attenuate the star. Stellar clearance and extinction use the selected apparent or geometric altitude. Solar altitude in the twilight equation is geometric.
+
+The passage bands, phase type, heliacal setting and acronycal rising use Purrington's altitude-difference rule on a 365-sample solar-longitude cycle. The solar.alt cutoff and alt.rs passage ceiling apply to this classification. Therefore a Schaefer event marker may lie inside a passage band. Selecting the Purrington method also derives first morning and last evening from the passage transitions. A horizon object must cover all bearings. With coordinates, alt.hor supplies the constant skyline.
+
+The Schaefer fit was developed for twilight near the horizon. Searches at high latitudes or far from the solar azimuth can extend outside its empirical range. The calculation assumes a clear sky and a fixed observer limit. Moonlight, weather and observer adaptation can affect field sightings. Treat an integrated cluster magnitude as a single unresolved target.
+}
+\section{Accuracy of first and last visibility dates}{
+
+Across 56 recorded dates, heliacal rising fell within seven days of 22 of 23 first morning sightings. The median prediction was two days early. Acronycal setting fell within seven days of 21 of 33 last evening sightings. The median prediction was five days late. A week is a practical search window. Larger discrepancies occur, especially at dusk. These results apply to the two tested events. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#v01-observations}{V01 observed dates and scientific checks}.
+}
+
+\section{Workflow checks}{
+
+\href{https://stonexsky.github.io/skyscapeR/manual/w02-field-to-sky.html}{W02 field-to-sky replay} checks the Gacrux event at Skorba West. \href{https://stonexsky.github.io/skyscapeR/manual/h07-panorama-coverage.html}{H07 skyline coverage} checks terrain inputs. \href{https://stonexsky.github.io/skyscapeR/manual/a03-stellar-positions.html}{A03 stellar positions} checks catalogue propagation.
+}
+
+\section{Scientific checks}{
+
+\itemize{
+\item A partial photographic horizon returned missing altitudes outside its sector. Full-sky event searches rejected it and accepted the complete profile. \href{https://stonexsky.github.io/skyscapeR/manual/h07-panorama-coverage.html}{H07 study}.
+\item The zero-declination track crossed a level skyline at 90 and 270 degrees at 50 degrees north. The study also checks irregular skylines and JPL crossings. \href{https://stonexsky.github.io/skyscapeR/manual/a04-stellar-crossings.html}{A04 study}.
+\item First-morning dates fell within seven days of 22 of 23 sightings and last-evening dates within seven days of 21 of 33. The respective median predictions were two days early and five days late. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#v01-observations}{V01 study}.
+\item With extinction of 0.2 magnitudes per airmass, transmission was 0.149 at 5 degrees and 0.832 at the zenith under the adopted law. \href{https://stonexsky.github.io/skyscapeR/manual/sky-rendering.html#extinction-check}{V05 study}.
+\item The field-to-sky replay recovered the Gacrux position between the Skorba West entrance edges, 2.41 degrees above the measured skyline at the illustrated instant. \href{https://stonexsky.github.io/skyscapeR/manual/w02-field-to-sky.html}{W02 study}.
+}
+}
+
+\section{Additional stellar visibility checks}{
+
+\itemize{
+\item The detection criterion matched 27 of 45 observing sessions used in the development of the Schaefer model. Six separate Sirius first-morning predictions fell on the recorded sighting date or up to three days earlier. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#detections-and-unsuccessful-searches}{Study details}.
+\item A replay of 12 timed records included three principal Sirius sightings. Only Seattle 2003 crossed the natural-sketch contrast threshold within the tested time window. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#timed-sirius-sightings}{Study details}.
+\item Of 28 published Schaefer reference calculations, 20 agreed within one day. The high-latitude Izar discrepancy remained about five days after finer sampling. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#published-reference-calculations}{Study details}.
+\item Seasonal and dawn-sketch dates agreed within seven days in 76 of 80 comparisons. Five additional southern stars agreed within two days. This comparison measures agreement between models under the stated assumptions. \href{https://stonexsky.github.io/skyscapeR/manual/heliacal-rising.html#comparison-with-a-dawn-sky-reconstruction}{Study details}.
+}
+}
+
 \examples{
-ss1 <- star.phases('Aldebaran',-4000, c(35,-8,200))
-
-# One can then look at the star's phase type:
-ss1$metadata$type
-
-# Date range of seasons:
-ss1$metadata$seasons
-
-# Date range of phase-type events:
-ss1$metadata$events
-
-# And plot them:
-plot(ss1)
-
-# You can play with the parameters and see how predictions change:
-ss1 <- star.phases('Aldebaran',-4000, c(35,-8,200), alt.hor=2, alt.rs=5)
-plot(ss1)
+\dontrun{
+if (requireNamespace("swephRdata", quietly = TRUE)) {
+  ss1 <- star.phases('Aldebaran',-4000, c(35,-8,200))
+  
+  # One can then look at the star's phase type:
+  ss1$metadata$type
+  
+  # Date range of seasons:
+  ss1$metadata$seasons
+  
+  # Date range of phase-type events:
+  ss1$metadata$events
+  
+  # And plot them:
+  plot(ss1)
+  
+  # You can play with the parameters and see how predictions change:
+  ss1 <- star.phases('Aldebaran',-4000, c(35,-8,200), alt.hor=2, alt.rs=5)
+  plot(ss1)
+}
+}
 }
 \references{
-Purrington, Robert D. (1988) Heliacal Rising and Setting:
-Quantitative Aspects, \emph{Journal for the History of Astronomy
-(Archaeoastronomy Supplement 12)} 19, S72-S84. Available online at
-[SAO/NASA ADS Astronomy Abstract Service](http://adsabs.harvard.edu/abs/1988JHAS...19...72P)
+Crumey, A. (2014). Human contrast threshold and astronomical
+visibility. MNRAS 442, 2600-2619. \doi{10.1093/mnras/stu992}.
 
-Brady, Bernadette (2015) Star Phases: the Naked-eye Astronomy of the Old Kingdom
-Pyramid Texts. In F Silva and N Campion (eds) \emph{Skyscapes: The Role and Importance of
-the Sky in Archaeology}. Oxford: Oxbow Books, pp. 76-86.
+Purrington, R. D. (1988). Heliacal Rising and Setting: Quantitative Aspects. Journal for the History of Astronomy 19, S72-S84. \url{https://articles.adsabs.harvard.edu/pdf/1988JHAS...19...72P}.
+
+Schaefer, B. E. (1986). Atmospheric Extinction Effects on Stellar Alignments. Journal for the History of Astronomy 17, S32-S42. \doi{10.1177/002182868601701003}.
+
+Schaefer, B. E. (1993). Astronomy and the Limits of Vision. Vistas in Astronomy 36, 311-361. \doi{10.1016/0083-6656(93)90113-X}.
+
+Schaefer, B. E. (1987). Heliacal Rise Phenomena. Journal for the History of Astronomy 18, S19-S33. \doi{10.1177/002182868701801103}.
+
+Brady, B. (2015). Star Phases: the Naked-eye Astronomy of the Old Kingdom Pyramid Texts. In F. Silva and N. Campion (eds), Skyscapes: The Role and Importance of the Sky in Archaeology. Oxbow Books, pp. 76-86.
 }
 \seealso{
-\code{\link{plot.skyscapeR.starphases}}
+\code{\link{plot.skyscapeR.starphases}}, \code{\link{riseset}}, \code{\link{sketchSky}}, \code{\link{skyStep}}, \code{\link{star}}
 }

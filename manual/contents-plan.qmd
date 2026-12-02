@@ -1,0 +1,93 @@
+# Methods by research question {#sec-plan}
+
+Use this guide to move from a research question to its methods chapter, principal functions and validation evidence. **Open question** identifies a comparison that remains to be carried out. For alphabetical lookup and individual help pages, use the [function index](function-index.qmd).
+
+## Time, coordinates and ephemerides {#plan-time}
+
+The [astronomical conventions chapter](astronomical-conventions.qmd) traces a BCE date across two calendars, compares lunar positions from two origins and follows the fixed-star calculation across epochs.
+
+**Evidence.** The [calendar checks](a01-calendar-checks.qmd) passed all 499 assertions. The [JPL comparison](a02-ephemeris.qmd) separates positional differences from the timing conventions that affect ancient lunar crossings.
+
+**Open question.** How closely do the remaining stellar frame and parallax conventions agree with independent transformations?
+
+**Entry points.** [`BC.AD()`](fn-bc-ad.html), [`astroYear()`](fn-astroyear.html), [`jd2time()`](fn-jd2time.html), [`time2jd()`](fn-time2jd.html), [`long.date()`](fn-long-date.html), [`timestring()`](fn-timestring.html), [`ten()`](fn-ten.html), [`skyscapeR.vars()`](fn-skyscaper-vars.html), [`obliquity()`](fn-obliquity.html), [`parallax.corr()`](fn-parallax-corr.html), [`body.position()`](fn-body-position.html).
+
+[Ephemeris background](ephemeris.qmd).
+
+## Reducing field observations {#plan-survey}
+
+The [field reduction chapter](field-reduction.qmd) follows a compass reading and a timed solar sight from instrument readings to true bearing, including a circle reading that crosses north.
+
+**Evidence.** The [field-reduction study](field-reduction.qmd#f01-scientific) compares independent reference bearings and three solar sights on an archived Polaris baseline.
+
+**Open question.** How well does a timed compass traverse recover bearings between independently surveyed endpoints?
+
+**Entry points.** [`mag.dec()`](fn-mag-dec.html), [`reduct.compass()`](fn-reduct-compass.html), [`reduct.theodolite()`](fn-reduct-theodolite.html), [`sunAz()`](fn-sunaz.html).
+
+## Terrain horizons and panoramas {#plan-terrain}
+
+The [terrain methods](horizons.qmd) explain how measured profiles, DEM skylines and reconstructed features enter a horizon object. The [photographic calibration and interchange chapter](photographic-horizons.qmd) traces a mask through control-point fitting, angular sampling and landscape export.
+
+**Evidence.** The [field study](h01-field-validation.qmd) quantifies skyline residuals at measured bearings. [H02](h02-skyline-comparison.qmd) compares terrain providers, [H04](h04-feature-resolution.qmd) tests narrow features and [H05](photographic-horizons.qmd#h05-scientific) tests withheld photographic controls.
+
+**Open question.** How closely does a real photographic skyline reproduce surveyed points withheld from its calibration?
+
+**Entry points.** [`createHor()`](fn-createhor.html), [`horFeature()`](fn-horfeature.html), [`hor2alt()`](fn-hor2alt.html), [`importPanorama()`](fn-importpanorama.html), [`importPeakFinder()`](fn-importpeakfinder.html), [`createHWT()`](fn-createhwt.html), [`downloadHWT()`](fn-downloadhwt.html), [`exportHor()`](fn-exporthor.html), [`exportStellarium()`](fn-exportstellarium.html), [`exportPanorama()`](fn-exportpanorama.html), [`demPalettes()`](fn-dempalettes.html), [`relinkHor()`](fn-relinkhor.html), [`plot.skyscapeR.horizon()`](fn-plot-skyscaper-horizon.html).
+
+
+## From bearings to celestial targets {#plan-targets}
+
+The [candidate-screening chapter](celestial-targets.qmd) takes a measured bearing and skyline altitude through the declination calculation to candidate targets. It explains how the spatial equinox convention and the search dates affect the candidates returned.
+
+**Evidence.** The [target study](a08-target-ranges.qmd) checks candidate membership, contacts and annual bounds. The [solar limits study](a05-solar-limits.qmd) compares site-dependent limiting directions with reference geometry.
+
+**Entry points.** [`az2dec()`](fn-az2dec.html), [`hor2max.dec()`](fn-hor2max-dec.html), [`hor2min.dec()`](fn-hor2min-dec.html), [`findTargets()`](fn-findtargets.html), [`skyObject()`](fn-skyobject.html), [`sky.objects()`](fn-sky-objects.html), [`zenith()`](fn-zenith.html), [`antizenith()`](fn-antizenith.html), [`orbit()`](fn-orbit.html), [`spatial.equinox()`](fn-spatial-equinox.html).
+
+## Solar, lunar and planetary events {#plan-events}
+
+The [event-search chapter](event-searches.qmd) distinguishes the first and last crossing of an irregular skyline. The [lunar crossover chapter](lunar-crossovers.qmd) explains how the observing calendar and event definition determine which lunation is selected.
+
+**Evidence.** The [crossing study](a04-stellar-crossings.qmd) checks brief and repeated terrain crossings. The [lunar selection study](lunar-crossovers.qmd#a07-scientific) reproduces 31 of 32 selections and identifies the illumination threshold responsible for the exception.
+
+**Open question.** How do winter and last-crescent selections compare with an independent calculation?
+
+**Entry points.** [`riseset()`](fn-riseset.html), [`dS()`](fn-ds.html), [`jS()`](fn-js.html), [`eq()`](fn-eq.html), [`nMjLX()`](fn-nmjlx.html), [`nmnLX()`](fn-nmnlx.html), [`sMjLX()`](fn-smjlx.html), [`smnLX()`](fn-smnlx.html), [`solar.date()`](fn-solar-date.html), [`moonphase()`](fn-moonphase.html), [`planet.extremes()`](fn-planet-extremes.html), [`EFM()`](fn-efm.html), [`CC()`](fn-cc.html).
+
+## Stellar positions and seasonal visibility {#plan-stars}
+
+The [stellar-phases chapter](stellar-phases.qmd) follows a catalogue position through the epoch calculation, extinction and visibility tests. It distinguishes the phase on the schematic seasonal axis from the Julian date used for a sky reconstruction.
+
+**Existing evidence.** The [visibility study](heliacal-rising.qmd#v01-observations) checks 56 observed seasonal events, 45 detection sessions and six Sirius dates. Its sky-model comparison covers eight stars at two sites over five epochs.
+
+**Open question.** How accurately can the opposite-horizon events be dated? Which observing conditions account for the larger last-evening residuals?
+
+**Entry points.** [`star()`](fn-star.html), [`star.phases()`](fn-star-phases.html), [`plot.skyscapeR.starphases()`](fn-plot-skyscaper-starphases.html).
+
+
+## Sky brightness and visualisation {#plan-light}
+
+The [sky reconstruction chapter](sky-rendering.qmd) follows the direct, diffuse and atmospheric light components from `skyRadiance()` to the display. Its [Milky Way comparison](sky-rendering.qmd#reading-the-traced-boundary) shows which structures the adopted boundary and brightness classes retain.
+
+**Existing evidence.** The register distinguishes outline derivation, held-out twilight measurements, conservation of flux across zoom levels and an extinction implementation check.
+
+**Open question.** Which independent observations constrain the outer Milky Way boundary and low-altitude surface brightness? How does performance change outside the twilight geometries already tested?
+
+**Entry points.** [`sketchSky()`](fn-sketchsky.html), [`skyRadiance()`](fn-skyradiance.html), [`planisphere()`](fn-planisphere.html), [`importConstellations()`](fn-importconstellations.html), [`stellariumSky()`](fn-stellariumsky.html), [`skyStep()`](fn-skystep.html).
+
+[Sky-rendering evidence](sky-rendering.qmd#twilight-check).
+
+## Uncertainty and orientation distributions {#plan-density}
+
+The [orientation-density chapter](orientation-densities.qmd) shows how a measured opening becomes a bearing distribution, how the local skyline changes its declination distribution, and what is lost when disjoint highest-density intervals are reduced to a single range.
+
+**Evidence.** The [density study](d01-density-checks.qmd) checks north-wrapping densities and disjoint highest-density regions. The [propagation study](d02-bearing-propagation.qmd) quantifies grid sensitivity on steep horizons and near a celestial pole.
+
+**Entry points.** [`az.pdf()`](fn-az-pdf.html), [`dec.pdf()`](fn-dec-pdf.html), [`coordtrans()`](fn-coordtrans.html), [`spd()`](fn-spd.html), [`hpdi()`](fn-hpdi.html), [`subset.skyscapeR.pdf()`](fn-subset-skyscaper-pdf.html), [`plot.skyscapeR.pdf()`](fn-plot-skyscaper-pdf.html), [`plot.skyscapeR.spd()`](fn-plot-skyscaper-spd.html), [`plotAzimuth()`](fn-plotazimuth.html), [`plotBars()`](fn-plotbars.html).
+
+## Null models and significance {#plan-null}
+
+The [significance chapter](significance.qmd) documents the scientific hypothesis represented by each null, what counts as a trial, the handling of repeated sites, simulation size, and how global and local results should be read.
+
+**Evidence.** The [uniform-null](s01-uniform-orientation.qmd) and [specified-null](s02-specified-models.qmd) studies report rejection rates at nominal thresholds. They cover sample size, simulation count and the effect of dependence between observations. The [scoring study](s03-scoring-checks.qmd) independently checks ranks and adjusted cluster probabilities.
+
+**Entry points.** [`randomTest()`](fn-randomtest.html), [`modelTest()`](fn-modeltest.html), [`bernoulli.trial()`](fn-bernoulli-trial.html), [`pval2stars()`](fn-pval2stars.html), [`plot.skyscapeR.sigTest()`](fn-plot-skyscaper-sigtest.html), [`print.skyscapeR.sigTest()`](fn-print-skyscaper-sigtest.html).

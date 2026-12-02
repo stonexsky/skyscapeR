@@ -1,0 +1,16 @@
+# Calendar, density and significance checks {#numerical-validation}
+
+The studies below give the reference calculation, test conditions and interpretation for each result.
+
+- [A01 · Calendar, clock and angular conventions](a01-calendar-checks.qmd)
+- [D01 · Measurement densities, sums and highest-density regions](d01-density-checks.qmd)
+- [S03 · Monte Carlo ranks, local clusters and reported probabilities](s03-scoring-checks.qmd)
+- [A04 · Crossing times, bearings and event order](a04-stellar-crossings.qmd)
+- [D02 · Bearing uncertainty on flat and irregular skylines](d02-bearing-propagation.qmd)
+- [S01 · Calibration of the uniform-orientation test](s01-uniform-orientation.qmd)
+- [S02 · Specified and site-specific null models](s02-specified-models.qmd)
+- [H07 · Coverage of partial photographic skylines](h07-panorama-coverage.qmd)
+- [W01 · Geometry and labels in graphical outputs](w01-plot-geometry.qmd)
+- [A05 · Solar dates and limiting declinations](a05-solar-limits.qmd)
+- [A08 · Target screening and dated bands](a08-target-ranges.qmd)
+- [W02 · End-to-end field-to-sky replay](w02-field-to-sky.qmd)

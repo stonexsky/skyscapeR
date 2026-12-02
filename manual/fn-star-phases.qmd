@@ -1,0 +1,11 @@
+# `star.phases()` {#fn-star-phases}
+
+[Scientific results for this function](help/star.phases.html#scientific-checks).
+
+[Observational accuracy and validation](heliacal-rising.qmd#v01-observations).
+
+[Function index](function-index.html#idx-star-phases)
+
+{{< include source/star-phases-help.qmd >}}
+
+**Implementation.** `R/stars.R`. [Full function help](help/star.phases.html) · [Stellar visibility](stellar-phases.html#sec-stellar) · [Heliacal-rising study](heliacal-rising.html#sec-rising) · [Stellar positions and seasonal visibility outline](contents-plan.html#plan-stars) · [Terrain crossings and event searches](event-searches.html#event-ridge) · [Identifying celestial candidates and limiting declinations](celestial-targets.html#target-screen) · [Astronomical conventions and stellar positions](astronomical-conventions.html#conventions-star) · [Comparing seasons](stellar-phases.html#phase-comparisons) · [The heliacal rising of the Pleiades](vignette-guide.html#workflow-the-heliacal-rising-of-the-pleiades) · [Exploring celestial candidates](vignette-guide.html#workflow-exploring-celestial-candidates) · [Compare stellar seasons](vignette-guide.html#workflow-compare-stellar-seasons) · [Partial profile coverage](photographic-horizons.html#partial-photo-consumers)

@@ -2,23 +2,49 @@
 % Please edit documentation in R/horizon.R
 \name{hor2min.dec}
 \alias{hor2min.dec}
-\title{Retrieves minimum declination for a given horizon}
+\title{Find the southern declination limit of a horizon}
 \usage{
 hor2min.dec(hor, alt = 0, range = 25)
 }
 \arguments{
 \item{hor}{Either a \emph{skyscapeR.horizon} object or the latitude of the place.}
 
-\item{alt}{(Optional) Altitude of the horizon at southernmost point. Only necessary if no
+\item{alt}{Altitude of the horizon at southernmost point. Only necessary if no
 \emph{skyscapeR.horizon} object is provided. Default is 0.}
 
-\item{range}{(Optional) Range of azimuths to check for maximum declination. Default is 25
+\item{range}{Range of azimuths to check for minimum declination. Default is 25
 degrees either side of South}
 }
-\description{
-Retrieves minimum declination for a given horizon
+\value{
+One numeric value in degrees, the smallest declination sampled across the specified azimuth range around south.
 }
+\description{
+Estimate the smallest declination indicated by the horizon near true south.
+}
+\details{
+Terrain relief can shift the limiting sightline away from the meridian. The function
+samples bearings at 0.01-degree spacing within the specified half-width around 180
+degrees. It calls az2dec at each bearing with the stored horizon, or with the supplied
+latitude and constant altitude, then returns the minimum sampled declination. A limited
+search sector may miss a more extreme sightline elsewhere.
+}
+\section{Validation}{
+
+A05 recovered a limiting sightline within the southern search sector on a synthetic skyline with an interior trough. See the \href{https://stonexsky.github.io/skyscapeR/manual/a05-solar-limits.html#a05-solar-limits}{A05 check in the technical manual}.
+}
+
+\section{Scientific checks}{
+
+\itemize{
+\item All 121 checks of solar dates, seasonal instants and limiting declinations passed against their respective references. \href{https://stonexsky.github.io/skyscapeR/manual/a05-solar-limits.html}{A05 study}.
+\item The Sirius target screen recovered two disjoint intervals in the test band and a single contact at the annual maximum in 36 CE. \href{https://stonexsky.github.io/skyscapeR/manual/a08-target-ranges.html}{A08 study}.
+}
+}
+
 \examples{
-hor <- downloadHWT('HIFVTBGK')
+hor <- malta_horizons[[1]]
 hor2min.dec(hor)
+}
+\seealso{
+\code{\link{createHor}}, \code{\link{downloadHWT}}, \code{\link{createHWT}}, \code{\link{exportHor}}, \code{\link{hor2alt}}, \code{\link{hor2max.dec}}
 }

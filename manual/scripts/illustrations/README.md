@@ -1,0 +1,9 @@
+# Figure sources and reproduction
+
+Run `Rscript scripts/illustrations/extract.R` with the current skyscapeR package installed, then `python scripts/illustrations/draw.py` from the book root. The Python script uses NumPy, pandas, Pillow, SciPy and Matplotlib. The saved Ġgantija fit tables are included for reproduction without R. Quarto uses the resulting images directly.
+
+- **Milky Way.** The grid sweep and class-map figure are reproduced by check.R in archives/sky-checks.zip. The independent comparison images credit Ernie Wright, NASA/Goddard Scientific Visualization Studio and ESA/Gaia/DPAC. https://svs.gsfc.nasa.gov/4851/
+- **Terrain and survey.** The worked synthetic two-ridge surface and instrument readings are described in horizons.qmd and field-reduction.qmd. The ray diagram samples the associated analytic surface at 2.5 m intervals and uses geometric angles. It is a schematic companion to the raster example.
+- **Photographic horizons and declination.** The input mask, calibrated residuals, notch and summed density come from the examples already shipped with the manual (archives/conventions-field-panorama.zip and archives/doorway-and-ridge-examples.zip). The conditional-density panel uses the chapter's geometric equations with the same latitude, uncertainty and notch. The integrated curve is the recorded package output.
+- **Stellar visibility.** The dawn track is deliberately synthetic. The chapter caption records its input functions. A model visibility interval is obtained by intersecting the four criteria at the same time.
+- **Significance and H01.** The significance plot uses the empirical curve, bounds and returned cluster p-values from ggantija-random-500.rds. H01 uses the 334-bearing working sample in the archived bearing-residuals.csv inside the H01 reproducibility archive.

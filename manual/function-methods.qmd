@@ -1,0 +1,125 @@
+# Function methods and implementation notes {#sec-methods}
+
+Use these entries to check the implementation file, formal arguments, return value and documented modes for skyscapeR 2.0. Each entry links to its complete help page and to the relevant methods chapter. In the argument tables, a dash marks a formal argument without a default expression. The implementation may resolve an omitted value internally. [Download the documented source build](archives/skyscapeR_2.0.0.tar.gz).
+
+## Time, coordinates and ephemerides {#group-time}
+
+State the time scale, civil calendar, reference frame and refraction convention before comparing outputs. A correct calendar conversion can still pass the wrong physical instant to a downstream calculation.
+
+- [`astroYear()`](fn-astroyear.qmd)
+- [`BC.AD()`](fn-bc-ad.qmd)
+- [`body.position()`](fn-body-position.qmd)
+- [`jd2time()`](fn-jd2time.qmd)
+- [`long.date()`](fn-long-date.qmd)
+- [`obliquity()`](fn-obliquity.qmd)
+- [`parallax.corr()`](fn-parallax-corr.qmd)
+- [`skyscapeR.vars()`](fn-skyscaper-vars.qmd)
+- [`ten()`](fn-ten.qmd)
+- [`time2jd()`](fn-time2jd.qmd)
+- [`timestring()`](fn-timestring.qmd)
+
+## Reducing field observations {#group-survey}
+
+The reduced true bearing depends on which direction or solar limb was observed, when it was observed and whether a magnetic correction was supplied. A field reduction and a test of the subsequent skyline have different reference data.
+
+- [`mag.dec()`](fn-mag-dec.qmd)
+- [`reduct.compass()`](fn-reduct-compass.qmd)
+- [`reduct.theodolite()`](fn-reduct-theodolite.qmd)
+- [`sunAz()`](fn-sunaz.qmd)
+
+## Terrain horizons and panoramas {#group-terrain}
+
+Coordinate reference systems, viewpoint, vertical datum and missing terrain affect the computed skyline. Photographic calibration introduces a separate angular reference. Export, colour and image relinking have different effects from changing the numerical horizon.
+
+- [`createHor()`](fn-createhor.qmd)
+- [`createHWT()`](fn-createhwt.qmd)
+- [`demPalettes()`](fn-dempalettes.qmd)
+- [`downloadHWT()`](fn-downloadhwt.qmd)
+- [`exportHor()`](fn-exporthor.qmd)
+- [`exportPanorama()`](fn-exportpanorama.qmd)
+- [`exportStellarium()`](fn-exportstellarium.qmd)
+- [`hor2alt()`](fn-hor2alt.qmd)
+- [`horFeature()`](fn-horfeature.qmd)
+- [`importPanorama()`](fn-importpanorama.qmd)
+- [`importPeakFinder()`](fn-importpeakfinder.qmd)
+- [`plot.skyscapeR.horizon()`](fn-plot-skyscaper-horizon.qmd)
+- [`relinkHor()`](fn-relinkhor.qmd)
+
+## From bearings to celestial targets {#group-targets}
+
+A target search inherits the uncertainty and coordinate conventions of the original sightline. An extreme found within a restricted bearing sector is conditional on the sector searched.
+
+- [`antizenith()`](fn-antizenith.qmd)
+- [`az2dec()`](fn-az2dec.qmd)
+- [`findTargets()`](fn-findtargets.qmd)
+- [`hor2max.dec()`](fn-hor2max-dec.qmd)
+- [`hor2min.dec()`](fn-hor2min-dec.qmd)
+- [`orbit()`](fn-orbit.qmd)
+- [`sky.objects()`](fn-sky-objects.qmd)
+- [`skyObject()`](fn-skyobject.qmd)
+- [`spatial.equinox()`](fn-spatial-equinox.qmd)
+- [`zenith()`](fn-zenith.qmd)
+
+## Solar, lunar and planetary events {#group-events}
+
+Distinguish a geocentric extreme from a topocentric crossing on a particular civil date. Numerical precision in the event search does not fix an uncertain horizon or observer position.
+
+- [`CC()`](fn-cc.qmd)
+- [`dS()`](fn-ds.qmd)
+- [`EFM()`](fn-efm.qmd)
+- [`eq()`](fn-eq.qmd)
+- [`jS()`](fn-js.qmd)
+- [`moonphase()`](fn-moonphase.qmd)
+- [`nMjLX()`](fn-nmjlx.qmd)
+- [`nmnLX()`](fn-nmnlx.qmd)
+- [`planet.extremes()`](fn-planet-extremes.qmd)
+- [`riseset()`](fn-riseset.qmd)
+- [`sMjLX()`](fn-smjlx.qmd)
+- [`smnLX()`](fn-smnlx.qmd)
+- [`solar.date()`](fn-solar-date.qmd)
+
+## Stellar positions and seasonal visibility {#group-stars}
+
+Catalogue epoch, atmosphere, skyline and a threshold-based visibility definition enter at different stages. A representative seasonal date is distinct from the time spent above the ridge on that morning.
+
+- [`plot.skyscapeR.starphases()`](fn-plot-skyscaper-starphases.qmd)
+- [`star()`](fn-star.qmd)
+- [`star.phases()`](fn-star-phases.qmd)
+
+## Sky brightness and visualisation {#group-light}
+
+Separate the ephemeris and local geometry, the radiance model, and the mapping of radiance to a display. The natural and publication styles answer different questions about a reconstruction.
+
+- [`importConstellations()`](fn-importconstellations.qmd)
+- [`planisphere()`](fn-planisphere.qmd)
+- [`sketchSky()`](fn-sketchsky.qmd)
+- [`skyRadiance()`](fn-skyradiance.qmd)
+- [`skyStep()`](fn-skystep.qmd)
+- [`stellariumSky()`](fn-stellariumsky.qmd)
+
+## Uncertainty and orientation distributions {#group-density}
+
+Record the density family, sampling interval, cutoff, coordinate transformation and any unit-area normalisation. Interpolating an SPD onto a finer grid does not improve a bearing measurement.
+
+- [`az.pdf()`](fn-az-pdf.qmd)
+- [`coordtrans()`](fn-coordtrans.qmd)
+- [`dec.pdf()`](fn-dec-pdf.qmd)
+- [`hpdi()`](fn-hpdi.qmd)
+- [`plot.skyscapeR.pdf()`](fn-plot-skyscaper-pdf.qmd)
+- [`plot.skyscapeR.spd()`](fn-plot-skyscaper-spd.qmd)
+- [`plotAzimuth()`](fn-plotazimuth.qmd)
+- [`plotBars()`](fn-plotbars.qmd)
+- [`spd()`](fn-spd.qmd)
+- [`subset.skyscapeR.pdf()`](fn-subset-skyscaper-pdf.qmd)
+
+## Null models and significance {#group-null}
+
+The reference distribution, score, Monte Carlo rank and any search across intervals all affect the inferential claim. A display symbol summarises an already-calculated p-value.
+
+- [`bernoulli.trial()`](fn-bernoulli-trial.qmd)
+- [`modelTest()`](fn-modeltest.qmd)
+- [`plot.skyscapeR.sigTest()`](fn-plot-skyscaper-sigtest.qmd)
+- [`print.skyscapeR.sigTest()`](fn-print-skyscaper-sigtest.qmd)
+- [`pval2stars()`](fn-pval2stars.qmd)
+- [`randomTest()`](fn-randomtest.qmd)
+

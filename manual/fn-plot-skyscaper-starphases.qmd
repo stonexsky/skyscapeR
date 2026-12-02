@@ -1,0 +1,11 @@
+# `plot.skyscapeR.starphases()` {#fn-plot-skyscaper-starphases}
+
+[Scientific results for this function](help/plot.skyscapeR.starphases.html#scientific-checks).
+
+[Observational accuracy and validation](heliacal-rising.qmd#v01-observations).
+
+[Function index](function-index.html#idx-plot-skyscaper-starphases)
+
+{{< include source/plot-skyscaper-starphases-help.qmd >}}
+
+**Implementation.** `R/plotting.R`. [Full function help](help/plot.skyscapeR.starphases.html) · [Stellar visibility](stellar-phases.html#sec-stellar) · [Stellar positions and seasonal visibility outline](contents-plan.html#plan-stars) · [Comparing seasons](stellar-phases.html#phase-comparisons) · [The heliacal rising of the Pleiades](vignette-guide.html#workflow-the-heliacal-rising-of-the-pleiades) · [Compare stellar seasons](vignette-guide.html#workflow-compare-stellar-seasons)

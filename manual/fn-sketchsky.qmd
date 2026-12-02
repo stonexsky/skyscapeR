@@ -1,0 +1,11 @@
+# `sketchSky()` {#fn-sketchsky}
+
+[Scientific results for this function](help/sketchSky.html#scientific-checks).
+
+[Observational accuracy and validation](heliacal-rising.qmd#v01-observations).
+
+[Function index](function-index.html#idx-sketchsky)
+
+{{< include source/sketchsky-help.qmd >}}
+
+**Implementation.** `R/sketchSky.R`. [Full function help](help/sketchSky.html) · [Stellar visibility](stellar-phases.html#sec-stellar) · [Sky reconstruction](sky-rendering.html#sec-sketch) · [Sky brightness and visualisation outline](contents-plan.html#plan-light) · [Terrain crossings and event searches](event-searches.html#event-ridge) · [Identifying celestial candidates and limiting declinations](celestial-targets.html#target-screen) · [Astronomical conventions and stellar positions](astronomical-conventions.html#conventions-frame) · [Photographic calibration and interchange](photographic-horizons.html#photo-interchange) · [Generating a terrain panorama](horizons.html#sec-dem-panorama) · [Display styles, capture and stepping time](sky-rendering.html#sky-step-capture) · [Constellation selection and planisphere geometry](sky-rendering.html#sky-constellations) · [Equinoctial sunrise](vignette-guide.html#workflow-equinoctial-sunrise) · [The heliacal rising of the Pleiades](vignette-guide.html#workflow-the-heliacal-rising-of-the-pleiades) · [Watch the cluster rise later in the season](vignette-guide.html#workflow-watch-the-cluster-rise-later-in-the-season) · [Exploring celestial candidates](vignette-guide.html#workflow-exploring-celestial-candidates) · [Compare the three sky styles](vignette-guide.html#workflow-compare-the-three-sky-styles) · [Compare constellation patterns](vignette-guide.html#workflow-compare-constellation-patterns)
